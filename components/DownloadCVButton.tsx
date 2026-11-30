@@ -12,7 +12,7 @@ const DownloadCVButton: React.FC = () => {
       size="lg"
       className="uppercase flex items-center gap-2"
     >
-      <a href="/assets/files/Joren_Bagadiong_Resume_ATS.pdf" download>
+      <a href="/assets/files/JorenBagadiongResumeMail.pdf" download>
         <span>Download CV</span>
         <FiDownload className="text-xl" />
       </a>

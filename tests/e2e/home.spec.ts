@@ -8,7 +8,7 @@ test("CV download is above the fold", async ({ page }) => {
   const viewport = page.viewportSize()
   expect(box).not.toBeNull()
   expect(box!.y + box!.height).toBeLessThanOrEqual(viewport!.height)
-  await expect(cv).toHaveAttribute("href", /Joren_Bagadiong_Resume_ATS\.pdf$/)
+  await expect(cv).toHaveAttribute("href", /JorenBagadiongResumeMail\.pdf$/)
 })
 
 test("heading names Joren", async ({ page }) => {

@@ -612,7 +612,7 @@ The layout follows spec "Pages → Home". Keep the copy "Hello, I'm" and change 
 
 - [ ] **Step 1: Write the e2e tests**
 
-- `"CV download is above the fold"`: at the desktop and mobile sizes, the link `/download cv/i` is in the viewport (check `boundingBox().y + height <= viewport.height`), and its `href` ends with `Joren_Bagadiong_Resume_ATS.pdf`.
+- `"CV download is above the fold"`: at the desktop and mobile sizes, the link `/download cv/i` is in the viewport (check `boundingBox().y + height <= viewport.height`), and its `href` ends with `JorenBagadiongResumeMail.pdf`.
 - `"heading names Joren"`: `getByRole("heading", { level: 1 })` contains the text "Joren Bagadiong".
 - `"stats reach final values"`: scroll the stats into view, wait 2s, and expect the texts 5, 18, 16 and 500 to be visible.
 
@@ -628,6 +628,7 @@ The layout follows spec "Pages → Home". Keep the copy "Hello, I'm" and change 
 The user decided to drop the stats. The spec's "Pages → Home" bullet on the stats strip is normative.
 
 **Files:**
+
 - Modify: `app/page.tsx` (remove `<Status />` and add the badge), `lib/site-data.ts` (remove `stats`), `tests/unit/site-data.test.ts` (remove the stats test), `tests/e2e/home.spec.ts` (replace the stats test)
 - Delete: `components/Status.tsx`
 
