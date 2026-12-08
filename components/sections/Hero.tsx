@@ -13,7 +13,7 @@ import { BsArrowUpRight } from "react-icons/bs"
 
 import Social from "@/components/Social"
 import DownloadCVButton from "@/components/DownloadCVButton"
-import { AnimatedName } from "@/components/motion/AnimatedName"
+import { RotatingWords, Typewriter } from "@/components/motion/Typewriter"
 import { Reveal } from "@/components/motion/Reveal"
 import { HireMeButton } from "@/components/site/HireMeButton"
 import { FOCUS_POINTS, INTRO_END } from "@/components/hero/flight"
@@ -29,6 +29,8 @@ import {
 const FlightScene = dynamic(() => import("@/components/hero/FlightScene"), {
   ssr: false,
 })
+
+const TECH_WORDS = ["React", "Next.js", "TypeScript", "Three.js"]
 
 const images = mainProjects.flatMap((p) => (p.image ? [p.image] : []))
 
@@ -137,7 +139,7 @@ export function Hero() {
               y: introY,
               pointerEvents: introPointer,
             }}
-            className="flex h-full max-w-3xl flex-col justify-center pb-14 pt-20"
+            className="flex h-full flex-col justify-center pb-14 pt-20"
           >
             <Reveal>
               <p className="mb-6 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs uppercase tracking-[0.2em] text-accent-text">
@@ -146,7 +148,7 @@ export function Hero() {
                     <span className="absolute inline-flex h-full w-full rounded-full bg-accent opacity-60 motion-safe:animate-ping" />
                     <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
                   </span>
-                  Available for work
+                  Open to opportunities
                 </span>
                 <span aria-hidden="true">·</span>
                 <span>{experienceLabel()}</span>
@@ -155,11 +157,16 @@ export function Hero() {
               </p>
             </Reveal>
             <h1 className="font-medium">
-              <span className="block text-[52px] leading-[0.95] sm:text-[80px] xl:text-[100px]">
-                <AnimatedName text="Joren D. Bagadiong" waitForIntro />
+              <span className="block whitespace-nowrap text-[clamp(1.85rem,7.4vw,6.5rem)] leading-[1]">
+                <Typewriter text="Joren D. Bagadiong" />
               </span>
-              <span className="mt-3 block text-xl font-normal text-muted sm:text-2xl">
-                Frontend Web Developer · React, Next.js &amp; TypeScript
+              <span className="mt-4 block text-xl font-normal text-muted sm:text-2xl">
+                Frontend Web Developer ·{" "}
+                <span className="sr-only">React, Next.js &amp; TypeScript</span>
+                <RotatingWords
+                  words={TECH_WORDS}
+                  className="text-accent-text"
+                />
               </span>
             </h1>
             <Reveal delay={0.2}>
