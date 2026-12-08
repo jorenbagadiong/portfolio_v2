@@ -38,14 +38,14 @@ function cssColor(name: string, fallback: string): THREE.Color {
 function useThemeColors() {
   const { resolvedTheme } = useTheme()
   const [colors, setColors] = useState(() => ({
-    bg: cssColor("--bg", "#0b0b10"),
-    accent: cssColor("--accent", "#8b7cff"),
+    bg: cssColor("--bg", "#081116"),
+    accent: cssColor("--accent", "#2dd4bf"),
   }))
   useEffect(() => {
     const id = requestAnimationFrame(() =>
       setColors({
-        bg: cssColor("--bg", "#0b0b10"),
-        accent: cssColor("--accent", "#8b7cff"),
+        bg: cssColor("--bg", "#081116"),
+        accent: cssColor("--accent", "#2dd4bf"),
       })
     )
     return () => cancelAnimationFrame(id)

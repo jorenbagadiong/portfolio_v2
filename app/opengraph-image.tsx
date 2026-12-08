@@ -5,8 +5,8 @@ export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
 
 // Dark theme colours from globals.css.
-const BG = "rgb(11, 11, 16)"
-const ACCENT = "rgb(167, 155, 255)"
+const BG = "rgb(8, 17, 22)"
+const ACCENT = "rgb(94, 234, 212)"
 const MUTED = "rgba(255, 255, 255, 0.6)"
 
 export default function OpengraphImage() {

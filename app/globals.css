@@ -3,34 +3,34 @@
 @tailwind utilities;
 
 @layer base {
-  /* Light: cool off-white and ink, with an indigo-violet accent. */
+  /* Light: cool off-white and deep ink, with a deep teal accent. */
   :root {
-    --bg: 246 246 249;
+    --bg: 244 248 248;
     --surface: rgba(255, 255, 255, 0.7);
-    --border: rgba(15, 15, 22, 0.1);
-    --text: 15 15 22;
-    --muted: #5c5c6b;
-    --accent: 108 92 231;
-    --accent-hover: 91 75 214;
-    --accent-text: 84 66 204;
+    --border: rgba(8, 17, 22, 0.1);
+    --text: 8 17 22;
+    --muted: #55636a;
+    --accent: 13 148 136;
+    --accent-hover: 15 118 110;
+    --accent-text: 15 118 110;
     --destructive: 190 30 45;
     --on-accent: 255 255 255;
     --cobalt: 59 91 255;
     --butter: 255 201 71;
   }
 
-  /* Dark (the default): blue-black with a soft electric violet. */
+  /* Dark (the default): deep navy with teal. */
   .dark {
-    --bg: 11 11 16;
+    --bg: 8 17 22;
     --surface: rgba(255, 255, 255, 0.04);
     --border: rgba(255, 255, 255, 0.09);
-    --text: 238 238 244;
-    --muted: rgba(238, 238, 244, 0.6);
-    --accent: 139 124 255;
-    --accent-hover: 161 150 255;
-    --accent-text: 167 155 255;
+    --text: 232 242 244;
+    --muted: rgba(232, 242, 244, 0.6);
+    --accent: 45 212 191;
+    --accent-hover: 94 234 212;
+    --accent-text: 94 234 212;
     --destructive: 255 107 107;
-    --on-accent: 11 11 16;
+    --on-accent: 8 17 22;
     --cobalt: 120 144 255;
     --butter: 255 210 92;
   }
