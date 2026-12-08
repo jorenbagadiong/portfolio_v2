@@ -34,7 +34,6 @@ module.exports = {
         },
         "accent-text": "rgb(var(--accent-text) / <alpha-value>)",
         "on-accent": "rgb(var(--on-accent) / <alpha-value>)",
-        particle: "rgb(var(--particle) / <alpha-value>)",
         destructive: "rgb(var(--destructive) / <alpha-value>)",
       },
       keyframes: {

@@ -3,9 +3,13 @@ import type { NextConfig } from "next"
 const nextConfig: NextConfig = {
   async redirects() {
     return [
-      { source: "/work", destination: "/projects", permanent: true },
-      { source: "/work/:path*", destination: "/projects", permanent: true },
-      { source: "/profile", destination: "/about", permanent: true },
+      // The site is one page now; old page URLs land on their section.
+      { source: "/about", destination: "/#about", permanent: true },
+      { source: "/profile", destination: "/#about", permanent: true },
+      { source: "/projects", destination: "/#work", permanent: true },
+      { source: "/work", destination: "/#work", permanent: true },
+      { source: "/work/:path*", destination: "/#work", permanent: true },
+      { source: "/contact", destination: "/#contact", permanent: true },
     ]
   },
   async rewrites() {

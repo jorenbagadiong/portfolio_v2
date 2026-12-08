@@ -7,7 +7,8 @@ import StairTransition from "@/components/StairTransition"
 import PageTransition from "@/components/PageTransition"
 import ThemeProvider from "@/components/ThemeProvider"
 import StaticBackground from "@/components/StaticBackground"
-import ParticleBackground from "@/components/three/ParticleBackgroundLazy"
+import { ScrollProgress } from "@/components/site/ScrollProgress"
+import { Footer } from "@/components/site/Footer"
 
 import { INTRO_FLAG } from "@/lib/intro"
 import { SITE_NAME, SITE_URL } from "@/lib/metadata"
@@ -59,13 +60,14 @@ export default function RootLayout({
       <body className={jetbrainsMono.variable}>
         <ThemeProvider>
           <StaticBackground />
-          <ParticleBackground />
           <IntroLoader />
           <StairTransition />
+          <ScrollProgress />
           <Header />
           <main>
             <PageTransition>{children}</PageTransition>
           </main>
+          <Footer />
         </ThemeProvider>
       </body>
     </html>

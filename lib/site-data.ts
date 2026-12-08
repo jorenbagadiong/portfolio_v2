@@ -13,19 +13,41 @@ import {
 
 // Text in [square brackets] is a placeholder still to be filled in.
 
-export type NavLink = { name: string; path: string }
+/** Sections of the one-page home, in page order. `id` is the anchor. */
+export type NavLink = { name: string; id: string; path: string }
+
+const section = (name: string, id: string): NavLink => ({
+  name,
+  id,
+  path: `/#${id}`,
+})
 
 export const navLinks: NavLink[] = [
-  { name: "home", path: "/" },
-  { name: "about", path: "/about" },
-  { name: "projects", path: "/projects" },
-  { name: "contact", path: "/contact" },
+  section("home", "home"),
+  section("about", "about"),
+  section("work", "work"),
+  section("experience", "experience"),
+  section("skills", "skills"),
+  section("contact", "contact"),
 ]
+
+/** First frontend role (OLE Elite Software, October 2020). */
+export const CAREER_START = new Date(2020, 9, 1)
+
+/** Whole years since CAREER_START, so the copy never goes stale. */
+export function yearsOfExperience(now: Date = new Date()): number {
+  let years = now.getFullYear() - CAREER_START.getFullYear()
+  if (now.getMonth() < CAREER_START.getMonth()) years--
+  return Math.max(0, years)
+}
+
+export const experienceLabel = (now?: Date) =>
+  `${yearsOfExperience(now)}+ years`
 
 export const headline = "Frontend Developer | React & Next.js"
 
 export const intro = [
-  "I'm a Frontend Developer with 5+ years of experience building responsive, maintainable, and production-ready web applications using React, Next.js, and TypeScript.",
+  `I'm a Frontend Developer with ${experienceLabel()} of experience building responsive, maintainable, and production-ready web applications using React, Next.js, and TypeScript.`,
   "I specialize in turning complex business requirements into intuitive interfaces, integrating REST APIs, and building reusable components that make applications easier to maintain and scale.",
 ]
 
@@ -146,9 +168,6 @@ const allProjects: Project[] = [
     description:
       "A personal practice project built with Next.js, Tailwind CSS, and animation libraries, showcasing my learning in modern frontend development and smooth UI interactions.",
     stack: [{ name: "Next.js" }, { name: "Tailwind CSS" }],
-    image: "/assets/profile/projects/cryptowebapp.svg",
-    imageAlt:
-      "CryptoWeb App landing page: a dark hero reading “Fastest & secure platform to invest in crypto” next to an isometric coin illustration.",
     live: "https://cryptowebapp-six.vercel.app/",
     github: "https://github.com/jorenbagadiong/cryptowebapp",
     tier: "earlier",
@@ -166,9 +185,6 @@ const allProjects: Project[] = [
     description:
       "A personal practice project — a pet grooming landing page — built with Next.js and Tailwind CSS while exploring modern frontend development techniques.",
     stack: [{ name: "Next.js" }, { name: "Tailwind CSS" }],
-    image: "/assets/profile/projects/petgrooming.svg",
-    imageAlt:
-      "Pet Grooming landing page: the headline “We take care of your pet.” beside a photo of a small long-haired dog.",
     live: "https://jorenbagadiong.github.io/petgrooming",
     github: "https://github.com/jorenbagadiong/petgrooming",
     tier: "earlier",
@@ -185,9 +201,6 @@ const allProjects: Project[] = [
     description:
       "A personal practice project — CryptoList, a web app displaying a list of cryptocurrency tokens — built while learning React and API data fetching.",
     stack: [{ name: "React" }, { name: "Axios" }],
-    image: "/assets/profile/projects/cryptolist.svg",
-    imageAlt:
-      "CryptoList “Coin Search” table listing coins such as BTC, ETH, and XRP with price, 24-hour change, volume, and market cap.",
     live: "https://jorenbagadiong.github.io/CryptoList/",
     github: "https://github.com/jorenbagadiong/CryptoList",
     tier: "earlier",
@@ -210,9 +223,6 @@ const allProjects: Project[] = [
       { name: "Axios" },
       { name: "EmailJS" },
     ],
-    image: "/assets/profile/projects/portfoliov1.svg",
-    imageAlt:
-      "Portfolio v1 home page: “Hi, I’m Joren, Frontend Developer” with Download CV and Contact Me buttons beside an illustration of a developer on a laptop.",
     live: "https://portfolio-jorenbagadiong.vercel.app/",
     github: "https://github.com/jorenbagadiong/portfolio",
     tier: "earlier",
@@ -306,7 +316,8 @@ export const experience = {
       responsibilities: [
         "Maintain the company's web applications and back-office systems built with React, Tailwind CSS, and Material UI, troubleshooting and fixing issues to keep them reliable.",
         "Work closely with the UI/UX team, business analysts, and backend developers to turn requirements into new features and enhancements.",
-        "Shipped enhancements such as dark mode across our applications, an icon library that converts SVG files into reusable React components, and a Next.js landing page built from Figma designs.",
+        "Built an icon library that converts SVG files into reusable React components for our applications.",
+        "Shipped enhancements such as dark mode across our applications and a Next.js landing page built from Figma designs.",
         "Test features with Jest unit tests and Cypress end-to-end tests, and keep code quality high through Git workflows and peer reviews.",
       ],
     },
@@ -364,6 +375,11 @@ export const certifications = {
   items: [
     {
       college: "UX+",
+      degree: "Certification of Attendance in UX+ AI Conference 2026",
+      duration: "2026",
+    },
+    {
+      college: "UX+",
       degree: "Certification of Attendance in UX+ Conference 2024",
       duration: "2024",
     },
@@ -399,6 +415,7 @@ export const skills: { title: string; groups: SkillGroup[] } = {
       items: ["Framer Motion", "Anime.js", "Three.js"],
     },
     { category: "Tools", items: ["Vite", "Git", "Figma", "Axios", "EmailJS"] },
+    { category: "AI Tools", items: ["Claude", "Codex"] },
   ],
 }
 

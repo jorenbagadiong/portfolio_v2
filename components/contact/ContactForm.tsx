@@ -18,7 +18,6 @@ import {
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { getEmailJsConfig } from "@/lib/emailjs-config"
-import { particles } from "@/lib/particle-store"
 
 const EMAIL = "joren.bagadiong@gmail.com"
 
@@ -68,7 +67,6 @@ export function ContactForm() {
         text: "Your message has been sent! I'll get back to you soon.",
       })
       form.reset()
-      particles.pulse("burst")
     } catch (error) {
       console.error("EmailJS error:", error)
       setStatus({

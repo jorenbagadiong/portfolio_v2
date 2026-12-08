@@ -13,7 +13,6 @@ import {
   introEndAt,
   shouldPlayIntro,
 } from "@/lib/intro"
-import { hasWebGL } from "@/lib/webgl"
 
 const FADE_MS = 300
 
@@ -41,10 +40,9 @@ function lockPointer(root: HTMLElement) {
 }
 
 /**
- * Centered full name over the assembling particles. The overlay is always
+ * Centered full name shown briefly on the first visit. The overlay is always
  * server-rendered but only displayed while `html.intro` is set (see
- * globals.css), so there is no flash. The overlay is transparent so the
- * particles stay visible behind it.
+ * globals.css), so there is no flash.
  */
 export default function IntroLoader() {
   const [phase, setPhase] = useState<"idle" | "fading" | "done">("idle")
@@ -88,7 +86,6 @@ export default function IntroLoader() {
       jsEnabled: true,
       reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)")
         .matches,
-      webgl: hasWebGL(),
       played,
     })
     if (!play) {

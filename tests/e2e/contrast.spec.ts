@@ -40,19 +40,19 @@ test("home: hero name meets AA", async ({ page }) => {
 
 test("active nav link meets AA", async ({ page, isMobile }) => {
   test.skip(!!isMobile, "desktop nav")
-  await page.goto("/about")
-  const link = page.locator("header nav a[aria-current='page']")
+  await page.goto("/")
+  const link = page.locator("header nav a[aria-current='location']")
   expect(await ratioAgainstBg(page, link)).toBeGreaterThanOrEqual(4.5)
 })
 
 test("contact: accent heading span meets AA", async ({ page }) => {
-  await page.goto("/contact")
-  const span = page.locator("main h1 > span.block")
+  await page.goto("/#contact")
+  const span = page.locator("#contact-heading > span")
   expect(await ratioAgainstBg(page, span)).toBeGreaterThanOrEqual(4.5)
 })
 
-test("profile: timeline date (small text) meets AA", async ({ page }) => {
-  await page.goto("/about")
-  const date = page.locator("main span.text-accent-text.text-sm").first()
+test("experience: timeline date (small text) meets AA", async ({ page }) => {
+  await page.goto("/#experience")
+  const date = page.locator("#experience span.text-accent-text.text-sm").first()
   expect(await ratioAgainstBg(page, date)).toBeGreaterThanOrEqual(4.5)
 })

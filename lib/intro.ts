@@ -3,13 +3,12 @@ export const INTRO_FLAG = "intro-played"
 export function shouldPlayIntro(e: {
   jsEnabled: boolean
   reducedMotion: boolean
-  webgl: boolean
   played: boolean
 }): boolean {
-  return e.jsEnabled && !e.reducedMotion && e.webgl && !e.played
+  return e.jsEnabled && !e.reducedMotion && !e.played
 }
 
-/** Shared by IntroLoader and the particle field so both run on one clock. */
+/** Lets something on the page push the intro end later (none does today). */
 export const introClock: { ready: number | null } = { ready: null }
 export const INTRO_READY_EVENT = "intro:ready"
 export const INTRO_SKIP_EVENT = "intro:skip"

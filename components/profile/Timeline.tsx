@@ -28,7 +28,13 @@ function Details({ details }: { details: string[] }) {
 
 export type TimelineGroup = { title: string; items: TimelineItem[] }
 
-function Entry({ item }: { item: TimelineItem }) {
+function Entry({
+  item,
+  Heading,
+}: {
+  item: TimelineItem
+  Heading: "h3" | "h4"
+}) {
   const [open, setOpen] = useState(false)
   const panelId = useId()
   const hasDetails = !!item.details?.length
@@ -42,7 +48,9 @@ function Entry({ item }: { item: TimelineItem }) {
         />
         <div className="bg-surface backdrop-blur-md border border-border rounded-xl p-5 xl:p-6 flex flex-col gap-2">
           <span className="text-accent-text text-sm">{item.date}</span>
-          <h3 className="text-xl font-bold text-text">{item.title}</h3>
+          <Heading className="text-xl font-bold text-text">
+            {item.title}
+          </Heading>
           <p className="text-muted">{item.subtitle}</p>
           {hasDetails && item.expanded && <Details details={item.details!} />}
           {hasDetails && !item.expanded && (
@@ -71,17 +79,31 @@ function Entry({ item }: { item: TimelineItem }) {
   )
 }
 
-export function Timeline({ groups }: { groups: TimelineGroup[] }) {
+export function Timeline({
+  groups,
+  headingLevel = 2,
+}: {
+  groups: TimelineGroup[]
+  headingLevel?: 2 | 3
+}) {
+  const Heading = headingLevel === 2 ? "h2" : "h3"
+  const ItemHeading = headingLevel === 2 ? "h3" : "h4"
   return (
     <div className="flex flex-col gap-14">
       {groups.map((group) => (
         <section key={group.title} className="flex flex-col gap-6">
-          <h2 className="text-3xl font-bold">{group.title}</h2>
+          <Heading className="text-2xl xl:text-3xl font-bold">
+            {group.title}
+          </Heading>
           <div className="relative ml-1.5">
             <ScrollLine className="absolute inset-y-0 left-0 text-accent" />
             <ul className="flex flex-col gap-6">
               {group.items.map((item) => (
-                <Entry key={`${item.subtitle}-${item.date}`} item={item} />
+                <Entry
+                  key={`${item.subtitle}-${item.date}`}
+                  item={item}
+                  Heading={ItemHeading}
+                />
               ))}
             </ul>
           </div>

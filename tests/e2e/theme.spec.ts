@@ -39,9 +39,6 @@ const readColors = (page: import("@playwright/test").Page) =>
     accent: getComputedStyle(
       document.querySelector("header span.text-accent-text") as Element
     ).color,
-    particle: getComputedStyle(document.documentElement)
-      .getPropertyValue("--particle")
-      .trim(),
   }))
 
 test.describe("computed colors", () => {
@@ -51,7 +48,6 @@ test.describe("computed colors", () => {
     const dark = await readColors(page)
     expect(dark.bg).toBe("rgb(28, 28, 34)")
     expect(dark.accent).toBe("rgb(0, 255, 153)")
-    expect(dark.particle).toBe("0 255 153")
 
     await page.emulateMedia({ colorScheme: "light" })
     await page.reload()

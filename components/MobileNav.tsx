@@ -6,13 +6,17 @@ import { VisuallyHidden } from "@radix-ui/react-visually-hidden"
 import { useEffect, useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
+import { CiMenuFries } from "react-icons/ci"
+
 import { navLinks } from "@/lib/site-data"
 import ThemeToggle from "@/components/ThemeToggle"
 import Logo from "@/components/Logo"
-import { CiMenuFries } from "react-icons/ci"
+import { useCurrentSection } from "@/components/Nav"
+import { HireMeButton } from "@/components/site/HireMeButton"
 
 const MobileNav = () => {
   const pathname = usePathname()
+  const current = useCurrentSection()
   const [open, setOpen] = useState(false)
   useEffect(() => {
     setOpen(false)
@@ -26,29 +30,35 @@ const MobileNav = () => {
         <CiMenuFries className="text-[32px] text-accent-text" />
       </SheetTrigger>
       <SheetContent className="flex flex-col">
-        {/* Required for accessibility */}
         <DialogTitle>
-          <VisuallyHidden />
+          <VisuallyHidden>Menu</VisuallyHidden>
         </DialogTitle>
-        <div className="my-28 text-center text-2xl">
+        <div className="my-20 text-center text-2xl">
           <Logo />
         </div>
-        <nav className="flex flex-col justify-center items-center gap-4">
-          {navLinks.map((link, index) => {
+        <nav
+          aria-label="Sections"
+          className="flex flex-col justify-center items-center gap-4"
+        >
+          {navLinks.map((link) => {
+            const active = link.id === current
             return (
               <Link
                 href={link.path}
-                key={index}
+                key={link.id}
                 onClick={() => setOpen(false)}
-                aria-current={link.path === pathname ? "page" : undefined}
-                className={`${link.path === pathname && "text-accent-text border-b-2 border-accent"} text-l capitalize hover:text-accent-text transition-all`}
+                aria-current={active ? "location" : undefined}
+                className={`${active ? "text-accent-text border-b-2 border-accent" : ""} text-lg capitalize hover:text-accent-text transition-all`}
               >
                 {link.name}
               </Link>
             )
           })}
         </nav>
-        <div className="mt-8 flex justify-center items-center">
+        <div className="mt-8 flex flex-col justify-center items-center gap-6">
+          {current !== "contact" && (
+            <HireMeButton onClick={() => setOpen(false)} />
+          )}
           <ThemeToggle />
         </div>
       </SheetContent>

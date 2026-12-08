@@ -4,13 +4,7 @@ test.describe("320px layout", () => {
   test.use({ viewport: { width: 320, height: 640 } })
 
   test("no horizontal scroll at 320px", async ({ page }) => {
-    for (const path of [
-      "/",
-      "/about",
-      "/projects",
-      "/projects/cryptoweb-app",
-      "/contact",
-    ]) {
+    for (const path of ["/", "/projects/cryptoweb-app"]) {
       await page.goto(path)
       await page.waitForLoadState("load")
       const { scrollWidth, innerWidth } = await page.evaluate(() => ({
@@ -28,11 +22,12 @@ test.describe("320px layout", () => {
       .getByRole("link", { name: "Home", exact: true })
       .first()
     const menu = page.getByRole("button", { name: /open menu/i })
+    const hire = page.locator("header").getByRole("link", { name: /hire me/i })
     const toggle = page.getByRole("button", {
       name: /switch to (light|dark) theme/i,
     })
     const boxes = []
-    for (const l of [logo, menu]) {
+    for (const l of [logo, hire, menu]) {
       await expect(l).toBeVisible()
       boxes.push(await l.boundingBox())
     }

@@ -1,6 +1,6 @@
 import { expect, test } from "./fixtures"
 
-const routes = ["/", "/about", "/projects", "/contact"]
+const routes = ["/", "/projects/spendwise"]
 
 function collectErrors(page: import("@playwright/test").Page) {
   const errors: string[] = []
@@ -20,33 +20,10 @@ test("no console errors on any route", async ({ page }) => {
   expect(errors).toEqual([])
 })
 
-test("canvas mounts and is hidden from a11y", async ({ page }) => {
-  await page.goto("/")
-  const canvas = page.locator("canvas")
-  await expect(canvas).toBeAttached()
-  await expect(
-    page.locator('[aria-hidden="true"]:has(canvas)').first()
-  ).toBeAttached()
-})
-
-test("falls back when WebGL is unavailable", async ({ page }) => {
-  const errors = collectErrors(page)
-  await page.addInitScript(() => {
-    const orig = HTMLCanvasElement.prototype.getContext
-    HTMLCanvasElement.prototype.getContext = function (
-      this: HTMLCanvasElement,
-      type: string,
-      ...rest: unknown[]
-    ) {
-      if (type === "webgl" || type === "webgl2") return null
-      return (orig as (...a: unknown[]) => unknown).call(this, type, ...rest)
-    } as typeof orig
-  })
+test("no 3D canvas on the page", async ({ page }) => {
   await page.goto("/")
   await expect(page.getByRole("heading").first()).toBeVisible()
-  await page.waitForTimeout(500)
   await expect(page.locator("canvas")).toHaveCount(0)
-  expect(errors).toEqual([])
 })
 
 test("reduced motion renders without errors", async ({ page }) => {
