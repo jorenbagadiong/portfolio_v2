@@ -8,6 +8,7 @@ import {
   FOCUS_POINTS,
   INTRO_END,
   placeFrames,
+  revealAt,
 } from "@/components/hero/flight"
 
 test("camera flies forward and clamps", () => {
@@ -34,4 +35,11 @@ test("captions follow the frame in focus", () => {
   expect(activeFrame(INTRO_END - 0.01)).toBe(-1)
   FOCUS_POINTS.forEach((p, i) => expect(activeFrame(p)).toBe(i))
   expect(activeFrame((FOCUS_POINTS[0] + FOCUS_POINTS[1]) / 2, 0.05)).toBe(-1)
+})
+
+test("frames stay hidden on the opening view and fade in on scroll", () => {
+  expect(revealAt(0)).toBe(0)
+  expect(revealAt(INTRO_END * 0.3)).toBe(0)
+  expect(revealAt(INTRO_END * 1.2)).toBe(1)
+  expect(revealAt(FOCUS_POINTS[0])).toBe(1)
 })

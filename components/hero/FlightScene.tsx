@@ -7,7 +7,10 @@ import * as THREE from "three"
 
 import { usePrefersReducedMotion } from "@/lib/hooks/usePrefersReducedMotion"
 
-import { cameraZ, placeFrames, type FramePlacement } from "./flight"
+import { cameraZ, placeFrames, revealAt, type FramePlacement } from "./flight"
+
+/** Shared per-frame state, written by the camera rig. */
+const view = { reveal: 0 }
 
 type Progress = {
   get(): number
@@ -35,14 +38,14 @@ function cssColor(name: string, fallback: string): THREE.Color {
 function useThemeColors() {
   const { resolvedTheme } = useTheme()
   const [colors, setColors] = useState(() => ({
-    bg: cssColor("--bg", "#0a0a0c"),
-    accent: cssColor("--accent", "#c6ff3d"),
+    bg: cssColor("--bg", "#0b0b10"),
+    accent: cssColor("--accent", "#8b7cff"),
   }))
   useEffect(() => {
     const id = requestAnimationFrame(() =>
       setColors({
-        bg: cssColor("--bg", "#0a0a0c"),
-        accent: cssColor("--accent", "#c6ff3d"),
+        bg: cssColor("--bg", "#0b0b10"),
+        accent: cssColor("--accent", "#8b7cff"),
       })
     )
     return () => cancelAnimationFrame(id)
@@ -65,6 +68,8 @@ function Frame({
   texture.colorSpace = THREE.SRGBColorSpace
   texture.anisotropy = 4
   const group = useRef<THREE.Group>(null)
+  const image = useRef<THREE.MeshBasicMaterial>(null)
+  const outline = useRef<THREE.LineBasicMaterial>(null)
   const edges = useMemo(
     () => new THREE.EdgesGeometry(new THREE.PlaneGeometry(FRAME_W, FRAME_H)),
     []
@@ -72,8 +77,12 @@ function Frame({
 
   useFrame(({ clock }) => {
     const g = group.current
-    if (g)
+    if (g) {
       g.position.y = place.y + Math.sin(clock.elapsedTime * 0.5 + index) * 0.05
+      g.visible = view.reveal > 0.001
+    }
+    if (image.current) image.current.opacity = view.reveal
+    if (outline.current) outline.current.opacity = 0.6 * view.reveal
   })
 
   return (
@@ -84,10 +93,21 @@ function Frame({
     >
       <mesh>
         <planeGeometry args={[FRAME_W, FRAME_H]} />
-        <meshBasicMaterial map={texture} toneMapped={false} />
+        <meshBasicMaterial
+          ref={image}
+          map={texture}
+          toneMapped={false}
+          transparent
+          opacity={0}
+        />
       </mesh>
       <lineSegments geometry={edges}>
-        <lineBasicMaterial color={accent} transparent opacity={0.6} />
+        <lineBasicMaterial
+          ref={outline}
+          color={accent}
+          transparent
+          opacity={0}
+        />
       </lineSegments>
     </group>
   )
@@ -100,12 +120,25 @@ function Gates({ accent }: { accent: THREE.Color }) {
     []
   )
   const zs = [-2, -10, -18, -26, -34]
+  const material = useMemo(
+    () => new THREE.LineBasicMaterial({ transparent: true, opacity: 0 }),
+    []
+  )
+  useEffect(() => {
+    material.color.copy(accent)
+  }, [material, accent])
+  useFrame(() => {
+    material.opacity = 0.12 * view.reveal
+  })
   return (
     <>
       {zs.map((z) => (
-        <lineSegments key={z} geometry={geo} position={[0, 0, z]}>
-          <lineBasicMaterial color={accent} transparent opacity={0.12} />
-        </lineSegments>
+        <lineSegments
+          key={z}
+          geometry={geo}
+          material={material}
+          position={[0, 0, z]}
+        />
       ))}
     </>
   )
@@ -135,6 +168,7 @@ function Rig({ progress, reduced }: { progress: Progress; reduced: boolean }) {
   }, [reduced])
 
   useFrame((_, dt) => {
+    view.reveal = revealAt(target.current)
     const z = cameraZ(target.current)
     const k = reduced ? 1 : Math.min(1, dt * 5)
     camera.position.z += (z - camera.position.z) * k

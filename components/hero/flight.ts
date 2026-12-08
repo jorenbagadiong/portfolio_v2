@@ -16,6 +16,13 @@ export const FOCUS_POINTS = [0.3, 0.5, 0.7, 0.9]
 /** Progress before which the intro copy owns the screen. */
 export const INTRO_END = 0.16
 
+/**
+ * How visible the 3D frames are (0..1). The opening view stays clean: frames
+ * only fade in once the visitor starts scrolling, as the intro copy leaves.
+ */
+export const revealAt = (progress: number) =>
+  clamp01((progress - INTRO_END * 0.35) / (INTRO_END * 0.75))
+
 export const cameraZ = (progress: number) =>
   CAMERA_START - clamp01(progress) * CAMERA_TRAVEL
 

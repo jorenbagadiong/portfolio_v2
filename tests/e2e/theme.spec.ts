@@ -40,14 +40,14 @@ test.describe("computed colors", () => {
   }) => {
     await page.goto("/")
     const dark = await readColors(page)
-    expect(dark.bg).toBe("rgb(10, 10, 12)")
-    expect(dark.accent).toBe("198 255 61")
+    expect(dark.bg).toBe("rgb(11, 11, 16)")
+    expect(dark.accent).toBe("167 155 255")
 
     if (isMobile) await page.getByRole("button", { name: /open menu/i }).click()
     await page.getByRole("button", { name: /switch to light theme/i }).click()
     await expect(page.locator("html")).not.toHaveClass(/dark/)
     const light = await readColors(page)
-    expect(light.bg).toBe("rgb(245, 245, 242)")
-    expect(light.accent).toBe("63 98 18")
+    expect(light.bg).toBe("rgb(246, 246, 249)")
+    expect(light.accent).toBe("84 66 204")
   })
 })
