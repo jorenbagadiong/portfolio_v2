@@ -268,7 +268,6 @@ export const about: {
   intro: [
     "Right now I'm at TDH International, keeping the company's web apps and back-office systems running and adding new features on top.",
     "Most days I'm working with designers, business analysts and backend developers to turn a requirement into something people can actually use.",
-    "Before I got into frontend, I spent five years as a CAD operator in Singapore.",
   ],
   strengths: {
     title: "Core Strengths",
