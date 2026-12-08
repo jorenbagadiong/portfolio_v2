@@ -18,7 +18,7 @@ export function Contact() {
           eyebrow="Contact"
           lead="Open to full-time roles and freelance work. Messages here go straight to my inbox."
         >
-          Let&apos;s <span className="italic text-accent-text">talk.</span>
+          Let&apos;s <span className="text-accent-text">talk.</span>
         </SectionHeading>
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-12">
           <Reveal className="lg:col-span-5">

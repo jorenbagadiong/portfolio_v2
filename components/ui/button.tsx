@@ -12,7 +12,7 @@ const buttonVariants = cva(
         default: "bg-accent text-on-accent hover:bg-accent-hover",
         primary: "bg-bg text-text",
         outline:
-          "border border-border bg-transparent text-text hover:border-text",
+          "border border-border bg-transparent text-text hover:border-accent hover:text-accent-text",
       },
       size: {
         default: "h-[44px] px-6",

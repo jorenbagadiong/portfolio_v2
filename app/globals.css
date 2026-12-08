@@ -3,33 +3,34 @@
 @tailwind utilities;
 
 @layer base {
-  /* Neat and clean: off-white and ink, one orange accent. */
+  /* Clean light mode: off-white and ink, with a deep lime for accents. */
   :root {
-    --bg: 245 244 240;
+    --bg: 245 245 242;
     --surface: rgba(255, 255, 255, 0.7);
-    --border: rgba(17, 17, 17, 0.1);
-    --text: 17 17 17;
-    --muted: #62615d;
-    --accent: 255 77 28;
-    --accent-hover: 232 61 14;
-    --accent-text: 194 57 14;
+    --border: rgba(10, 10, 12, 0.1);
+    --text: 12 12 14;
+    --muted: #5d5d63;
+    --accent: 132 204 22;
+    --accent-hover: 101 163 13;
+    --accent-text: 63 98 18;
     --destructive: 190 30 45;
-    --on-accent: 255 255 255;
+    --on-accent: 12 12 14;
     --cobalt: 59 91 255;
     --butter: 255 201 71;
   }
 
+  /* Dark mode is the signature look: near-black with acid lime. */
   .dark {
-    --bg: 14 14 14;
+    --bg: 10 10 12;
     --surface: rgba(255, 255, 255, 0.04);
-    --border: rgba(255, 255, 255, 0.1);
-    --text: 237 236 232;
-    --muted: rgba(237, 236, 232, 0.6);
-    --accent: 255 106 61;
-    --accent-hover: 255 130 92;
-    --accent-text: 255 128 90;
+    --border: rgba(255, 255, 255, 0.09);
+    --text: 240 240 242;
+    --muted: rgba(240, 240, 242, 0.58);
+    --accent: 198 255 61;
+    --accent-hover: 214 255 120;
+    --accent-text: 198 255 61;
     --destructive: 255 107 107;
-    --on-accent: 14 14 14;
+    --on-accent: 10 10 12;
     --cobalt: 120 144 255;
     --butter: 255 210 92;
   }
@@ -39,8 +40,9 @@
   }
 
   h1,
-  h2 {
-    @apply font-display font-normal tracking-tight;
+  h2,
+  h3 {
+    @apply font-display tracking-tight;
   }
 
   /* Fallback focus ring for anything without its own focus-visible style.

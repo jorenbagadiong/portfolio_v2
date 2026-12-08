@@ -17,17 +17,9 @@ test.describe("toggle", () => {
   })
 })
 
-test.describe("system light", () => {
+test.describe("default theme", () => {
   test.use({ colorScheme: "light" })
-  test("follows system when unset (light)", async ({ page }) => {
-    await page.goto("/")
-    await expect(page.locator("html")).not.toHaveClass(/dark/)
-  })
-})
-
-test.describe("system dark", () => {
-  test.use({ colorScheme: "dark" })
-  test("follows system when unset (dark)", async ({ page }) => {
+  test("starts dark even when the system is light", async ({ page }) => {
     await page.goto("/")
     await expect(page.locator("html")).toHaveClass(/dark/)
   })
@@ -42,18 +34,20 @@ const readColors = (page: import("@playwright/test").Page) =>
   }))
 
 test.describe("computed colors", () => {
-  test.use({ colorScheme: "dark" })
-  test("tokens resolve to real colors in each theme", async ({ page }) => {
+  test("tokens resolve to real colors in each theme", async ({
+    page,
+    isMobile,
+  }) => {
     await page.goto("/")
     const dark = await readColors(page)
-    expect(dark.bg).toBe("rgb(14, 14, 14)")
-    expect(dark.accent).toBe("255 128 90")
+    expect(dark.bg).toBe("rgb(10, 10, 12)")
+    expect(dark.accent).toBe("198 255 61")
 
-    await page.emulateMedia({ colorScheme: "light" })
-    await page.reload()
+    if (isMobile) await page.getByRole("button", { name: /open menu/i }).click()
+    await page.getByRole("button", { name: /switch to light theme/i }).click()
+    await expect(page.locator("html")).not.toHaveClass(/dark/)
     const light = await readColors(page)
-    expect(light.bg).toBe("rgb(245, 244, 240)")
-    expect(light.accent).toBe("194 57 14")
-    expect(light.accent).not.toBe(dark.accent)
+    expect(light.bg).toBe("rgb(245, 245, 242)")
+    expect(light.accent).toBe("63 98 18")
   })
 })

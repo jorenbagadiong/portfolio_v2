@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { Inter, Instrument_Serif } from "next/font/google"
+import { Inter, Space_Grotesk } from "next/font/google"
 
 import IntroLoader from "@/components/IntroLoader"
 import Header from "@/components/Header"
@@ -15,10 +15,8 @@ import { SITE_NAME, SITE_URL } from "@/lib/metadata"
 
 import "./globals.css"
 
-const display = Instrument_Serif({
+const display = Space_Grotesk({
   variable: "--font-display",
-  weight: "400",
-  style: ["normal", "italic"],
   subsets: ["latin"],
 })
 const body = Inter({ variable: "--font-body", subsets: ["latin"] })

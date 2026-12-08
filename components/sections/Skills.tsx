@@ -11,7 +11,7 @@ export function Skills() {
     >
       <div className="container mx-auto">
         <SectionHeading id="skills" index="04" eyebrow="Skills">
-          What I <em className="text-accent-text">work with</em>
+          What I <span className="text-accent-text">work with</span>
         </SectionHeading>
         <ul className="border-t border-border">
           {skills.groups.map((group, i) => (
@@ -24,7 +24,7 @@ export function Skills() {
                   {group.items.map((item) => (
                     <li
                       key={item}
-                      className="font-display text-3xl text-text sm:text-4xl"
+                      className="font-display text-2xl text-text sm:text-3xl"
                     >
                       {item}
                     </li>

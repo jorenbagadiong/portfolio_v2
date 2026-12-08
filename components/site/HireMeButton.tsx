@@ -21,7 +21,7 @@ export function HireMeButton({ className, onClick, size = "sm" }: Props) {
         href="/#contact"
         onClick={onClick}
         className={cn(
-          "group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-text font-medium text-bg transition-colors hover:bg-accent hover:text-on-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text",
+          "group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-accent font-medium text-on-accent transition-colors hover:bg-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text",
           size === "sm" ? "h-10 px-5 text-sm" : "h-12 px-6 text-base",
           className
         )}

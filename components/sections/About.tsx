@@ -30,7 +30,7 @@ export function About() {
     >
       <div className="container mx-auto">
         <SectionHeading id="about" index="01" eyebrow="About">
-          A bit about <em className="text-accent-text">me</em>
+          A bit about <span className="text-accent-text">me</span>
         </SectionHeading>
 
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">

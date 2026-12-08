@@ -46,7 +46,7 @@ function Showcase({ project }: { project: Project }) {
       <Reveal className="lg:col-span-4">
         <div className="flex h-full flex-col gap-4 lg:sticky lg:top-28">
           <span className="text-sm text-muted">{project.num}</span>
-          <h3 className="font-display text-5xl leading-none text-text xl:text-6xl">
+          <h3 className="font-display text-4xl font-medium leading-none text-text xl:text-5xl">
             {project.title}
           </h3>
           <p className="leading-relaxed text-muted">{project.pitch}</p>
@@ -57,7 +57,7 @@ function Showcase({ project }: { project: Project }) {
             <Link
               href={`/projects/${project.slug}`}
               aria-label={`Case study: ${project.title}`}
-              className="inline-flex items-center gap-2 rounded-full bg-text px-4 py-2 text-sm text-bg transition-colors hover:bg-accent hover:text-on-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text"
+              className="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-sm font-medium text-on-accent transition-colors hover:bg-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text"
             >
               Case study
             </Link>
@@ -70,7 +70,7 @@ function Showcase({ project }: { project: Project }) {
           href={`/projects/${project.slug}`}
           tabIndex={-1}
           aria-hidden="true"
-          className="group block overflow-hidden rounded-[24px] bg-black/5"
+          className="group block overflow-hidden rounded-2xl border border-border bg-black/5 transition-colors hover:border-accent"
         >
           <Parallax
             distance={60}
@@ -108,7 +108,7 @@ export function Work() {
           eyebrow="Selected work"
           lead="Side projects I designed, built and shipped myself. All three are live, so go click around."
         >
-          Things I&apos;ve <em className="text-accent-text">built</em>
+          Things I&apos;ve <span className="text-accent-text">built</span>
         </SectionHeading>
 
         <div
@@ -124,7 +124,10 @@ export function Work() {
         <section aria-labelledby="earlier-work" className="mt-28">
           <Reveal>
             <div className="mb-6 flex flex-wrap items-end justify-between gap-2">
-              <h3 id="earlier-work" className="font-display text-4xl">
+              <h3
+                id="earlier-work"
+                className="font-display text-3xl font-medium"
+              >
                 Earlier work
               </h3>
               <p className="text-sm text-muted">

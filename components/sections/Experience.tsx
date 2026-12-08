@@ -54,7 +54,7 @@ export function Experience() {
           eyebrow="Experience"
           lead={`${experienceLabel()} doing frontend. Before that, seven years at H.R.D Singapore, first as a CAD operator and then as a full stack developer.`}
         >
-          Where I&apos;ve <em className="text-accent-text">worked</em>
+          Where I&apos;ve <span className="text-accent-text">worked</span>
         </SectionHeading>
         <Timeline groups={career} headingLevel={3} />
         <div className="mt-16 grid grid-cols-1 gap-16 lg:grid-cols-2 lg:gap-12">

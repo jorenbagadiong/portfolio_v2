@@ -13,14 +13,14 @@ export function SectionHeading({ id, index, eyebrow, children, lead }: Props) {
   return (
     <Reveal>
       <div className="mb-14 border-t border-border pt-6">
-        <p className="mb-8 flex items-center justify-between text-sm text-muted">
+        <p className="mb-8 flex items-center justify-between font-mono text-xs uppercase tracking-[0.2em] text-muted">
           <span>{eyebrow}</span>
           <span aria-hidden="true">({index})</span>
         </p>
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
           <h2
             id={`${id}-heading`}
-            className="text-5xl leading-[0.95] text-text sm:text-6xl lg:col-span-7 xl:text-7xl"
+            className="text-5xl font-medium leading-[0.95] text-text sm:text-6xl lg:col-span-7 xl:text-7xl"
           >
             {children}
           </h2>
