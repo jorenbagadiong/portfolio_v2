@@ -106,7 +106,7 @@ export function Work() {
           id="work"
           index="02"
           eyebrow="Selected work"
-          lead="Side projects I designed, built and shipped myself. All three are live, so go click around."
+          lead="Side projects I designed and built myself, from a multiplayer 3D game to a finance tracker. Most are live, so go click around."
         >
           Things I&apos;ve <span className="text-accent-text">built</span>
         </SectionHeading>

@@ -114,7 +114,7 @@ export function Hero() {
       id="home"
       ref={ref}
       aria-label="Introduction"
-      className="relative h-[300svh]"
+      className="relative h-[360svh]"
     >
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         {scene && <FlightScene progress={scrollYProgress} images={images} />}

@@ -25,11 +25,14 @@ test("heading names Joren", async ({ page }) => {
   )
 })
 
-test("featured work lists SpendWise, MotionLab, PokeLab", async ({ page }) => {
+test("featured work lists Pickleball Mania, SpendWise, MotionLab, PokeLab", async ({
+  page,
+}) => {
   await page.goto("/")
   const section = page.getByRole("region", { name: "Featured projects" })
   await section.scrollIntoViewIfNeeded()
   await expect(section.getByRole("heading", { level: 3 })).toHaveText([
+    "Pickleball Mania",
     "SpendWise",
     "MotionLab",
     "PokeLab",

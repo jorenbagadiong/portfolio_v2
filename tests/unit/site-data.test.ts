@@ -40,8 +40,9 @@ test("getProjectBySlug finds and misses", () => {
   expect(getProjectBySlug("cryptoweb-app")?.title).toBe("CryptoWeb App")
   expect(getProjectBySlug("nope")).toBeUndefined()
 })
-test("SpendWise, MotionLab, PokeLab lead; practice projects are earlier work", () => {
+test("Pickleball Mania, SpendWise, MotionLab, PokeLab lead; practice projects are earlier work", () => {
   expect(mainProjects.map((p) => p.slug)).toEqual([
+    "pickleball-mania",
     "spendwise",
     "motionlab",
     "pokelab",

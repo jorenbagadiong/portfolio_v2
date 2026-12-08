@@ -14,7 +14,7 @@ export function About() {
     },
     { value: 6, label: "web apps I maintain at TDH" },
     { value: 200, label: "React icons in the library I built (approx.)" },
-    { value: mainProjects.length, label: "side projects live" },
+    { value: mainProjects.length, label: "side projects shipped" },
   ]
 
   return (

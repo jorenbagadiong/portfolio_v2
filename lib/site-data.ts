@@ -75,8 +75,45 @@ export type Project = {
 
 const allProjects: Project[] = [
   {
-    slug: "spendwise",
+    slug: "pickleball-mania",
     num: "01",
+    title: "Pickleball Mania",
+    pitch:
+      "Real-time 3D multiplayer pickleball in the browser: 1v1 or 2v2 with friends, training with a coach, and tournaments with groups and a knockout.",
+    description:
+      "A free, open-source 3D pickleball game with real pickleball rules. Friends join from their own browser with a room code, with no accounts or installs. Play 1v1 or 2v2, practise serves and rallies with Coach Erwin, or run a tournament of up to 12 players across four courts. Serve, dink, smash and curve the ball, at a smooth 60 FPS.",
+    stack: [
+      { name: "React" },
+      { name: "TypeScript" },
+      { name: "React Three Fiber" },
+      { name: "Three.js" },
+      { name: "Colyseus" },
+      { name: "Node.js" },
+      { name: "Vite" },
+      { name: "Tailwind CSS" },
+      { name: "Vitest" },
+      { name: "Playwright" },
+    ],
+    image: "/assets/profile/projects/pickleballmania.png",
+    imageAlt:
+      "Pickleball Mania training mode: a blue indoor pickleball court seen from behind the player in an orange shirt, with Coach Erwin waiting across the net.",
+    github: "https://github.com/jorenbagadiong/pickleballmania",
+    tier: "main",
+    problem:
+      "I wanted to see how far AI-assisted building could go on something genuinely hard: a real-time multiplayer game with real pickleball rules, where every player has to see the same ball at the same moment over ordinary Wi-Fi.",
+    role: "Personal project, built on my own with AI-assisted development.",
+    outcome:
+      "A playable, open-source prototype. The host runs it on a laptop and anyone on the same Wi-Fi joins from a browser. Unit and integration tests cover the rules and a real WebSocket match, and a Playwright test plays a full game in two browsers.",
+    highlights: [
+      "Server-authoritative: a Colyseus server runs movement, ball physics, faults and scoring at a fixed 60 Hz; clients only send inputs.",
+      "Each client predicts its own movement with the same shared step function and reconciles with the server, while other players and the ball are interpolated between snapshots.",
+      "Latency-tolerant hits: the server checks each swing against where the ball was on the frame the player saw.",
+      "Training (ball machine, serves, rally) with timing and curve feedback, plus tournaments with groups, a best-of-3 knockout and up to four courts.",
+    ],
+  },
+  {
+    slug: "spendwise",
+    num: "02",
     title: "SpendWise",
     pitch:
       "Personal finance tracker for income, expenses, and multiple accounts, with monthly reports, CSV export, and data that stays in your browser.",
@@ -107,7 +144,7 @@ const allProjects: Project[] = [
   },
   {
     slug: "motionlab",
-    num: "02",
+    num: "03",
     title: "MotionLab",
     pitch:
       "Animated React component library: 24 accessible components with live playgrounds, copy-ready Motion/Anime.js code, keyboard and reduced-motion support.",
@@ -135,7 +172,7 @@ const allProjects: Project[] = [
   },
   {
     slug: "pokelab",
-    num: "03",
+    num: "04",
     title: "PokeLab",
     pitch:
       "Interactive Pokédex for all 1,025 Pokémon: search, stat comparison, evolution chains, favorites, and a 3D WebGL showcase.",
@@ -162,7 +199,7 @@ const allProjects: Project[] = [
   },
   {
     slug: "cryptoweb-app",
-    num: "04",
+    num: "05",
     title: "CryptoWeb App",
     pitch:
       "Landing page for a crypto investment platform, built to practice layout and UI animation.",
@@ -180,7 +217,7 @@ const allProjects: Project[] = [
   },
   {
     slug: "pet-grooming",
-    num: "05",
+    num: "06",
     title: "Pet Grooming",
     pitch: "Landing page for a pet grooming business with a hero carousel.",
     description:
@@ -196,7 +233,7 @@ const allProjects: Project[] = [
   },
   {
     slug: "cryptolist",
-    num: "06",
+    num: "07",
     title: "CryptoList",
     pitch: "Live cryptocurrency price table built while learning React.",
     description:
@@ -212,7 +249,7 @@ const allProjects: Project[] = [
   },
   {
     slug: "portfolio-v1",
-    num: "07",
+    num: "08",
     title: "Portfolio v1",
     pitch:
       "My first portfolio website, with a contact form powered by EmailJS.",

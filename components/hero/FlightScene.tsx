@@ -99,7 +99,7 @@ function Gates({ accent }: { accent: THREE.Color }) {
     () => new THREE.EdgesGeometry(new THREE.PlaneGeometry(11, 6.5)),
     []
   )
-  const zs = [-2, -10, -18, -26]
+  const zs = [-2, -10, -18, -26, -34]
   return (
     <>
       {zs.map((z) => (

@@ -5,13 +5,13 @@
 
 /** Camera z at the start and end of the hero scroll. */
 export const CAMERA_START = 8
-export const CAMERA_TRAVEL = 30
+export const CAMERA_TRAVEL = 36
 
 /** Distance in front of the camera at which a frame reads as "current". */
 export const FOCUS_DISTANCE = 5
 
 /** Scroll progress (0..1) at which each project frame is in focus. */
-export const FOCUS_POINTS = [0.34, 0.58, 0.82]
+export const FOCUS_POINTS = [0.3, 0.5, 0.7, 0.9]
 
 /** Progress before which the intro copy owns the screen. */
 export const INTRO_END = 0.16
@@ -34,7 +34,7 @@ export function placeFrames(narrow: boolean): FramePlacement[] {
     const side = i % 2 === 0 ? 1 : -1
     return {
       x: side * spread,
-      y: narrow ? 0.5 : i === 1 ? 0.15 : -0.1,
+      y: narrow ? 0.5 : i % 2 === 1 ? 0.15 : -0.1,
       z: frameZ(p),
       rotY: narrow ? 0 : -side * 0.28,
     }
