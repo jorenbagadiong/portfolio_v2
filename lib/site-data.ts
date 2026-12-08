@@ -47,8 +47,8 @@ export const experienceLabel = (now?: Date) =>
 export const headline = "Frontend Developer | React & Next.js"
 
 export const intro = [
-  `I'm a Frontend Developer with ${experienceLabel()} of experience building responsive, maintainable, and production-ready web applications using React, Next.js, and TypeScript.`,
-  "I specialize in turning complex business requirements into intuitive interfaces, integrating REST APIs, and building reusable components that make applications easier to maintain and scale.",
+  `I've been building web apps with React, Next.js and TypeScript for ${experienceLabel()}, mostly the kind real businesses run on every day.`,
+  "I like taking a messy requirement, wiring it up to the API, and turning it into a screen that just works. Reusable components are my thing.",
 ]
 
 export type Project = {
@@ -266,8 +266,9 @@ export const about: {
 } = {
   title: "About Me",
   intro: [
-    "I build and maintain web applications that solve real business needs, from internal back-office systems to public-facing platforms.",
-    "I work closely with business analysts, designers, and backend developers to turn requirements into interfaces that are reliable and easy to maintain.",
+    "Right now I'm at TDH International, keeping the company's web apps and back-office systems running and adding new features on top.",
+    "Most days I'm working with designers, business analysts and backend developers to turn a requirement into something people can actually use.",
+    "Before I got into frontend, I spent five years as a CAD operator in Singapore.",
   ],
   strengths: {
     title: "Core Strengths",
@@ -276,19 +277,19 @@ export const about: {
         icon: FaCubes,
         title: "Reusable Components",
         description:
-          "Building maintainable and consistent frontend interfaces.",
+          "I build a component once and reuse it everywhere, so the app stays consistent and easy to change.",
       },
       {
         icon: FaBriefcase,
         title: "Business Application Development",
         description:
-          "Translating requirements into functional web application features.",
+          "Back-office tools, dashboards and forms. I turn the requirement into a feature that works.",
       },
       {
         icon: FaUsers,
         title: "Collaboration & Problem Solving",
         description:
-          "Working with backend developers and stakeholders to deliver reliable solutions.",
+          "I work side by side with backend devs and stakeholders until the problem is actually solved.",
       },
     ],
   },

@@ -30,7 +30,7 @@ export function Skills() {
     >
       <div className="container mx-auto">
         <SectionHeading id="skills" index="04" eyebrow="Skills">
-          The <span className="text-accent-text">toolkit</span>
+          What I <span className="text-accent-text">work with</span>
         </SectionHeading>
         <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {skills.groups.map((group, i) => (

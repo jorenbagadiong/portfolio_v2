@@ -48,9 +48,7 @@ test("fields are labelled and required", async ({ page }) => {
     "href",
     /^tel:/
   )
-  await expect(page.locator("#contact-heading")).toHaveText(
-    "Let's build something together."
-  )
+  await expect(page.locator("#contact-heading")).toHaveText("Let's talk.")
 })
 
 test("successful send shows status and resets", async ({ page }) => {

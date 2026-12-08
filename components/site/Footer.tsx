@@ -7,8 +7,8 @@ export function Footer() {
     <footer className="border-t border-border py-10">
       <div className="container mx-auto flex flex-col items-center justify-between gap-6 text-sm text-muted sm:flex-row">
         <p>
-          © {new Date().getFullYear()} Joren D. Bagadiong. Built with Next.js
-          and Framer Motion.
+          © {new Date().getFullYear()} Joren D. Bagadiong. Designed and built by
+          me with Next.js, Motion and a bit of Three.js.
         </p>
         <div className="flex items-center gap-6">
           <Social

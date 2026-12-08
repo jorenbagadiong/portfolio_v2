@@ -16,10 +16,9 @@ export function Contact() {
           id="contact"
           index="05"
           eyebrow="Contact"
-          lead="Open to full-time roles and freelance work."
+          lead="Open to full-time roles and freelance work. Messages here go straight to my inbox."
         >
-          Let&apos;s build{" "}
-          <span className="text-accent-text">something together.</span>
+          Let&apos;s <span className="text-accent-text">talk.</span>
         </SectionHeading>
         <div className="grid grid-cols-1 gap-10 xl:grid-cols-[1fr_1.2fr] xl:gap-16">
           <Reveal>

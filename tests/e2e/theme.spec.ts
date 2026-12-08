@@ -46,14 +46,14 @@ test.describe("computed colors", () => {
   test("tokens resolve to real colors in each theme", async ({ page }) => {
     await page.goto("/")
     const dark = await readColors(page)
-    expect(dark.bg).toBe("rgb(28, 28, 34)")
-    expect(dark.accent).toBe("rgb(0, 255, 153)")
+    expect(dark.bg).toBe("rgb(22, 19, 28)")
+    expect(dark.accent).toBe("rgb(255, 138, 108)")
 
     await page.emulateMedia({ colorScheme: "light" })
     await page.reload()
     const light = await readColors(page)
-    expect(light.bg).toBe("rgb(245, 247, 246)")
-    expect(light.accent).toBe("rgb(0, 122, 77)")
+    expect(light.bg).toBe("rgb(246, 241, 232)")
+    expect(light.accent).toBe("rgb(184, 52, 22)")
     expect(light.accent).not.toBe(dark.accent)
   })
 })

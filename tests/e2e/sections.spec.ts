@@ -15,7 +15,7 @@ test("about: intro, stats and core strengths", async ({ page }) => {
     await expect(
       about.getByRole("heading", { name: s, exact: true })
     ).toHaveCount(1)
-  await expect(about.getByText("Years building for the web")).toBeAttached()
+  await expect(about.getByText("years writing frontend")).toBeAttached()
 })
 
 test("timeline shows all experience entries", async ({ page }) => {

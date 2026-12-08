@@ -6,6 +6,7 @@ import { Reveal } from "@/components/motion/Reveal"
 import { HireMeButton } from "@/components/site/HireMeButton"
 import { Parallax } from "@/components/motion/Parallax"
 import { ScrollCue } from "@/components/site/ScrollCue"
+import { PlayfulPortrait } from "@/components/toys/HeroToysLazy"
 import { experienceLabel, headline, intro } from "@/lib/site-data"
 
 export function Hero() {
@@ -25,14 +26,14 @@ export function Hero() {
                     <span className="absolute inline-flex h-full w-full rounded-full bg-accent opacity-75 motion-safe:animate-ping" />
                     <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
                   </span>
-                  Open to full-time and freelance work
+                  Available for work
                 </span>
               </div>
               <div className="flex flex-wrap items-center justify-center xl:justify-start gap-3">
                 <span className="text-base sm:text-xl text-muted">
                   {headline}
                 </span>
-                <span className="inline-flex items-center rounded-full border border-accent px-3 py-1 font-primary text-xs uppercase tracking-wider text-accent-text">
+                <span className="inline-flex items-center rounded-full border border-accent px-3 py-1 font-mono text-xs uppercase tracking-wider text-accent-text">
                   {experienceLabel()}
                 </span>
               </div>
@@ -65,7 +66,9 @@ export function Hero() {
           </div>
           <div className="order-1 xl:order-none">
             <Parallax distance={80}>
-              <Photo />
+              <PlayfulPortrait>
+                <Photo />
+              </PlayfulPortrait>
             </Parallax>
           </div>
         </div>

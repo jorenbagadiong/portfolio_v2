@@ -14,14 +14,14 @@ export function About() {
     {
       value: yearsOfExperience(),
       suffix: "+",
-      label: "Years building for the web",
+      label: "years writing frontend",
     },
     {
       value: experience.items.length,
-      label: "Companies I've shipped for",
+      label: "companies so far",
     },
-    { value: mainProjects.length, label: "Live products of my own" },
-    { value: 24, label: "Accessible components in MotionLab" },
+    { value: mainProjects.length, label: "side projects live" },
+    { value: 24, label: "components in MotionLab" },
   ]
 
   return (
@@ -32,8 +32,7 @@ export function About() {
     >
       <div className="container mx-auto">
         <SectionHeading id="about" index="01" eyebrow="About">
-          I turn business requirements into{" "}
-          <span className="text-accent-text">interfaces people trust.</span>
+          A bit about <span className="text-accent-text">me</span>
         </SectionHeading>
 
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">

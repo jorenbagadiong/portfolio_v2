@@ -78,7 +78,7 @@ function Showcase({ project, flip }: { project: Project; flip: boolean }) {
         className={`lg:col-span-5 ${flip ? "lg:order-1" : ""}`}
       >
         <div className="flex flex-col gap-4">
-          <span className="font-primary text-6xl font-bold leading-none text-transparent text-outline opacity-60">
+          <span className="font-mono text-6xl font-bold leading-none text-transparent text-outline opacity-60">
             {project.num}
           </span>
           <h3 className="text-3xl font-bold leading-tight text-text xl:text-4xl">
@@ -123,9 +123,9 @@ export function Work() {
           id="work"
           index="02"
           eyebrow="Work"
-          lead="Personal projects I designed, built and shipped on my own, each live under this domain."
+          lead="Side projects I designed, built and shipped myself. All three are live, so go click around."
         >
-          Featured <span className="text-accent-text">work</span>
+          Stuff I&apos;ve <span className="text-accent-text">built</span>
         </SectionHeading>
 
         <div
@@ -145,13 +145,14 @@ export function Work() {
             </h3>
             <p className="mb-8 text-sm text-muted">
               Practice projects from when I was learning React and Next.js.
+              Still online, still a little rough.
             </p>
           </Reveal>
           <ul className="border-t border-border">
             {earlierProjects.map((project, i) => (
               <Reveal as="li" key={project.slug} delay={i * 0.05}>
                 <div className="group grid grid-cols-1 gap-3 border-b border-border py-6 transition-colors sm:grid-cols-[4rem_minmax(0,1fr)_auto] sm:items-center">
-                  <span className="font-primary text-sm text-accent-text">
+                  <span className="font-mono text-sm text-accent-text">
                     {project.num}
                   </span>
                   <div className="flex flex-col gap-1">

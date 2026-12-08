@@ -52,7 +52,7 @@ export function Experience() {
           id="experience"
           index="03"
           eyebrow="Experience"
-          lead={`${experienceLabel()} as a frontend developer, after seven years at H.R.D Singapore where I moved from CAD into full stack development.`}
+          lead={`${experienceLabel()} doing frontend. Before that, seven years at H.R.D Singapore, first as a CAD operator and then as a full stack developer.`}
         >
           Where I&apos;ve <span className="text-accent-text">worked</span>
         </SectionHeading>

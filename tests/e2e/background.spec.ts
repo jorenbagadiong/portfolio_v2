@@ -20,9 +20,33 @@ test("no console errors on any route", async ({ page }) => {
   expect(errors).toEqual([])
 })
 
-test("no 3D canvas on the page", async ({ page }) => {
+test("hero toys mount beside the portrait, hidden from a11y", async ({
+  page,
+}) => {
   await page.goto("/")
-  await expect(page.getByRole("heading").first()).toBeVisible()
+  const toys = page.locator("#home [data-hero-toys]")
+  await expect(toys.locator("canvas")).toBeAttached()
+  await expect(toys).toHaveAttribute("aria-hidden", "true")
+  await expect(page.locator("canvas")).toHaveCount(1)
+})
+
+test("without WebGL the portrait shows on its own", async ({ page }) => {
+  await page.addInitScript(() => {
+    const orig = HTMLCanvasElement.prototype.getContext
+    HTMLCanvasElement.prototype.getContext = function (
+      this: HTMLCanvasElement,
+      type: string,
+      ...rest: unknown[]
+    ) {
+      if (type === "webgl" || type === "webgl2") return null
+      return (orig as (...a: unknown[]) => unknown).call(this, type, ...rest)
+    } as typeof orig
+  })
+  await page.goto("/")
+  await expect(
+    page.getByRole("img", { name: "Portrait of Joren Bagadiong" })
+  ).toBeVisible()
+  await page.waitForTimeout(500)
   await expect(page.locator("canvas")).toHaveCount(0)
 })
 

@@ -99,7 +99,7 @@ export default function StairTransition() {
       </div>
       <div
         ref={labelRef}
-        className="absolute inset-0 flex items-center justify-center font-primary text-4xl xl:text-6xl font-semibold tracking-wide text-text"
+        className="absolute inset-0 flex items-center justify-center font-mono text-4xl xl:text-6xl font-semibold tracking-wide text-text"
       >
         {Array.from(wipe.label).map((ch, i) => (
           <span

@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { JetBrains_Mono } from "next/font/google"
+import { Bricolage_Grotesque, DM_Sans, JetBrains_Mono } from "next/font/google"
 
 import IntroLoader from "@/components/IntroLoader"
 import Header from "@/components/Header"
@@ -15,9 +15,14 @@ import { SITE_NAME, SITE_URL } from "@/lib/metadata"
 
 import "./globals.css"
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetsbrainMono",
-  weight: ["100", "200", "300", "400", "500", "600", "700", "800"],
+const display = Bricolage_Grotesque({
+  variable: "--font-display",
+  subsets: ["latin"],
+})
+const body = DM_Sans({ variable: "--font-body", subsets: ["latin"] })
+const mono = JetBrains_Mono({
+  variable: "--font-mono",
+  weight: ["400", "500", "700"],
   subsets: ["latin"],
 })
 
@@ -57,7 +62,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={jetbrainsMono.variable}>
+      <body className={`${display.variable} ${body.variable} ${mono.variable}`}>
         <ThemeProvider>
           <StaticBackground />
           <IntroLoader />

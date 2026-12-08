@@ -40,7 +40,7 @@ export function ProjectDetail({ project, variant }: Props) {
         </motion.div>
       )}
       <div className="flex flex-col gap-4">
-        <span className="font-primary text-sm text-accent-text">
+        <span className="font-mono text-sm text-accent-text">
           {project.num}
         </span>
         {variant === "page" ? (
