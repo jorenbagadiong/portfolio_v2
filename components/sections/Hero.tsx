@@ -159,7 +159,7 @@ export function Hero() {
                 <AnimatedName text="Joren D. Bagadiong" waitForIntro />
               </span>
               <span className="mt-3 block text-xl font-normal text-muted sm:text-2xl">
-                Frontend Software Engineer · React, Next.js &amp; TypeScript
+                Frontend Web Developer · React, Next.js &amp; TypeScript
               </span>
             </h1>
             <Reveal delay={0.2}>

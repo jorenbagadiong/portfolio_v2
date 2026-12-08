@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og"
 
-export const alt = "Joren Bagadiong – Frontend Software Engineer"
+export const alt = "Joren Bagadiong – Frontend Web Developer"
 export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
 
@@ -33,7 +33,7 @@ export default function OpengraphImage() {
           Joren Bagadiong
         </div>
         <div style={{ fontSize: 44, color: ACCENT }}>
-          Frontend Software Engineer
+          Frontend Web Developer
         </div>
         <div style={{ fontSize: 30, color: MUTED }}>
           React · Next.js · TypeScript · Tailwind CSS

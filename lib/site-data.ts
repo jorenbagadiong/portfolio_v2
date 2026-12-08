@@ -44,11 +44,10 @@ export function yearsOfExperience(now: Date = new Date()): number {
 export const experienceLabel = (now?: Date) =>
   `${yearsOfExperience(now)}+ years`
 
-export const headline =
-  "Frontend Software Engineer | React, Next.js & TypeScript"
+export const headline = "Frontend Web Developer | React, Next.js & TypeScript"
 
 export const intro = [
-  `I'm a frontend software engineer with ${experienceLabel()} of professional experience in React, Next.js and TypeScript. Right now I build and maintain six web applications at TDH International.`,
+  `I'm a frontend web developer with ${experienceLabel()} of professional experience in React, Next.js and TypeScript. Right now I build and maintain six web applications at TDH International.`,
   "Day to day that means REST API integration, shared component libraries, automated tests and production troubleshooting.",
 ]
 

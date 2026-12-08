@@ -12,7 +12,7 @@ import { pageMetadata } from "@/lib/metadata"
 export const metadata: Metadata = pageMetadata({
   title: "Home",
   description:
-    "Portfolio of Joren D. Bagadiong, a frontend software engineer with React, Next.js and TypeScript, based in Cavite, Philippines.",
+    "Portfolio of Joren D. Bagadiong, a frontend web developer with React, Next.js and TypeScript, based in Cavite, Philippines.",
   path: "/",
 })
 
