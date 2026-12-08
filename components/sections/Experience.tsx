@@ -13,7 +13,7 @@ const career: TimelineGroup[] = [
     items: experience.items.map((e, i) => ({
       date: e.duration,
       title: e.position,
-      subtitle: e.company,
+      subtitle: `${e.company} · ${e.location}`,
       details: e.responsibilities,
       // Recent roles are open for quick scanning; older ones stay compact.
       expanded: i < 2,
@@ -52,7 +52,7 @@ export function Experience() {
           id="experience"
           index="03"
           eyebrow="Experience"
-          lead={`${experienceLabel()} doing frontend. Before that, seven years at H.R.D Singapore, first as a CAD operator and then as a full stack developer.`}
+          lead={`${experienceLabel()} of professional frontend work. Before that, seven years at HRD Pte Ltd in CAD quality checking and full-stack development.`}
         >
           Where I&apos;ve <span className="text-accent-text">worked</span>
         </SectionHeading>

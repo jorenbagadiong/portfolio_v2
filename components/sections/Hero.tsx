@@ -137,7 +137,7 @@ export function Hero() {
               y: introY,
               pointerEvents: introPointer,
             }}
-            className="flex h-full max-w-3xl flex-col justify-center pb-16 pt-24"
+            className="flex h-full max-w-3xl flex-col justify-center pb-14 pt-20"
           >
             <Reveal>
               <p className="mb-6 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs uppercase tracking-[0.2em] text-accent-text">
@@ -155,11 +155,11 @@ export function Hero() {
               </p>
             </Reveal>
             <h1 className="font-medium">
-              <span className="block text-[52px] leading-[0.95] sm:text-[88px] xl:text-[120px]">
+              <span className="block text-[52px] leading-[0.95] sm:text-[80px] xl:text-[100px]">
                 <AnimatedName text="Joren D. Bagadiong" waitForIntro />
               </span>
-              <span className="mt-3 block text-2xl font-normal text-muted sm:text-3xl">
-                Frontend developer, React &amp; Next.js
+              <span className="mt-3 block text-xl font-normal text-muted sm:text-2xl">
+                Frontend Software Engineer · React, Next.js &amp; TypeScript
               </span>
             </h1>
             <Reveal delay={0.2}>

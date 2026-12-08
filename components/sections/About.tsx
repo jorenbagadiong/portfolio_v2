@@ -3,12 +3,7 @@ import { CountUp } from "@/components/motion/CountUp"
 import { Parallax } from "@/components/motion/Parallax"
 import { Reveal } from "@/components/motion/Reveal"
 import { SectionHeading } from "@/components/site/SectionHeading"
-import {
-  about,
-  experience,
-  mainProjects,
-  yearsOfExperience,
-} from "@/lib/site-data"
+import { about, mainProjects, yearsOfExperience } from "@/lib/site-data"
 
 export function About() {
   const stats = [
@@ -17,9 +12,9 @@ export function About() {
       suffix: "+",
       label: "years writing frontend",
     },
-    { value: experience.items.length, label: "companies so far" },
+    { value: 6, label: "web apps I maintain at TDH" },
+    { value: 200, label: "React icons in the library I built (approx.)" },
     { value: mainProjects.length, label: "side projects live" },
-    { value: 24, label: "components in MotionLab" },
   ]
 
   return (

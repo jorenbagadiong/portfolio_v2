@@ -32,15 +32,15 @@ test("recent roles show responsibilities without a toggle", async ({
 }) => {
   await page.goto("/")
   await expect(
-    page.getByText("Maintain the company's web applications")
+    page.getByText("Develop and maintain frontend features across six")
   ).toBeAttached()
   await expect(
-    page.getByText("Debugged and improved existing applications.")
+    page.getByText("Developed client-facing web applications and enhanced")
   ).toBeAttached()
   await expect(page.locator("main button[aria-controls]")).toHaveCount(2)
   await expect(
     page.getByRole("button", {
-      name: "Show responsibilities for Frontend Web Developer at OLE Elite Software Philippines Inc",
+      name: "Show responsibilities for Frontend Web Developer at OLE Elite Software Philippines Inc. · Rosario, Cavite",
     })
   ).toHaveCount(1)
 })
@@ -52,7 +52,9 @@ test("responsibilities toggle", async ({ page }) => {
   await expect(toggle).toHaveAttribute("aria-expanded", "false")
   await toggle.click()
   await expect(toggle).toHaveAttribute("aria-expanded", "true")
-  const text = page.getByText("Started my frontend career")
+  const text = page.getByText(
+    "Built and maintained client-facing web applications"
+  )
   await expect(text).toBeVisible()
   await toggle.focus()
   await page.keyboard.press("Enter")
@@ -63,11 +65,12 @@ test("skills are a grouped list, no percentages", async ({ page }) => {
   await page.goto("/")
   const skills = page.locator("#skills")
   for (const group of [
-    "Frameworks",
-    "Styling",
+    "Frontend",
+    "State & API",
+    "UI & Components",
     "Testing",
-    "Animation",
-    "Tools",
+    "Engineering & Tools",
+    "AI-Assisted Development",
   ])
     await expect(
       skills.getByRole("heading", { name: group, exact: true })

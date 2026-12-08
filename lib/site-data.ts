@@ -44,11 +44,12 @@ export function yearsOfExperience(now: Date = new Date()): number {
 export const experienceLabel = (now?: Date) =>
   `${yearsOfExperience(now)}+ years`
 
-export const headline = "Frontend Developer | React & Next.js"
+export const headline =
+  "Frontend Software Engineer | React, Next.js & TypeScript"
 
 export const intro = [
-  `I've been building web apps with React, Next.js and TypeScript for ${experienceLabel()}, mostly the kind real businesses run on every day.`,
-  "I like taking a messy requirement, wiring it up to the API, and turning it into a screen that just works. Reusable components are my thing.",
+  `I'm a frontend software engineer with ${experienceLabel()} of professional experience in React, Next.js and TypeScript. Right now I build and maintain six web applications at TDH International.`,
+  "Day to day that means REST API integration, shared component libraries, automated tests and production troubleshooting.",
 ]
 
 export type Project = {
@@ -251,6 +252,7 @@ export const getProjectBySlug = (slug: string): Project | undefined =>
 
 export type ExperienceItem = {
   company: string
+  location: string
   position: string
   duration: string
   responsibilities: string[]
@@ -266,8 +268,9 @@ export const about: {
 } = {
   title: "About Me",
   intro: [
-    "Right now I'm at TDH International, keeping the company's web apps and back-office systems running and adding new features on top.",
-    "Most days I'm working with designers, business analysts and backend developers to turn a requirement into something people can actually use.",
+    "I work in Agile teams with business analysts and UI/UX designers, taking features from requirements and estimation through implementation and code review.",
+    "I also review junior developers' code and support releases through Git tagging.",
+    "Before frontend, I spent seven years at HRD Pte Ltd in General Trias, Cavite: five years on CAD quality checks, then two years building an internal web application.",
   ],
   strengths: {
     title: "Core Strengths",
@@ -276,19 +279,19 @@ export const about: {
         icon: FaCubes,
         title: "Reusable Components",
         description:
-          "I build a component once and reuse it everywhere, so the app stays consistent and easy to change.",
+          "I built a library of about 200 React icons used across six apps, and contribute to our shared component and asset libraries.",
       },
       {
         icon: FaBriefcase,
         title: "Business Application Development",
         description:
-          "Back-office tools, dashboards and forms. I turn the requirement into a feature that works.",
+          "I turn Business Analyst tickets and Figma designs into responsive features, wired up to REST APIs.",
       },
       {
         icon: FaUsers,
         title: "Collaboration & Problem Solving",
         description:
-          "I work side by side with backend devs and stakeholders until the problem is actually solved.",
+          "Agile/Scrum ceremonies, Jira estimation and code reviews, plus chasing down UI defects and production bugs.",
       },
     ],
   },
@@ -310,45 +313,49 @@ export const experience = {
   title: "My Experience",
   items: [
     {
-      company: "TDH International Inc",
+      company: "TDH International Inc.",
+      location: "Makati City",
       position: "Frontend Web Developer",
       duration: "February 2022 - Present",
       responsibilities: [
-        "Maintain the company's web applications and back-office systems built with React, Tailwind CSS, and Material UI, troubleshooting and fixing issues to keep them reliable.",
-        "Work closely with the UI/UX team, business analysts, and backend developers to turn requirements into new features and enhancements.",
-        "Built an icon library that converts SVG files into reusable React components for our applications.",
-        "Shipped enhancements such as dark mode across our applications and a Next.js landing page built from Figma designs.",
-        "Test features with Jest unit tests and Cypress end-to-end tests, and keep code quality high through Git workflows and peer reviews.",
+        "Develop and maintain frontend features across six web applications using React.js, Next.js, TypeScript and JavaScript.",
+        "Translate Business Analyst enhancement tickets and Figma designs into responsive interfaces; participate in Agile/Scrum ceremonies, technical discussions and Jira ticket estimation.",
+        "Integrate REST APIs and manage shared application state using React Context API.",
+        "Resolve UI defects, production bugs and regressions; write or update automated tests for development tasks.",
+        "Standardized icon integration across six applications by building a reusable library of approximately 200 React icons from scratch and automating SVG-to-React conversion with SVGR.",
+        "Contribute to shared component and asset libraries to support consistent, reusable interfaces.",
+        "Implemented network-aware image rendering to adapt to slow internet connections.",
+        "Review junior developers' code and provide feedback to senior developers; support releases through Git tagging while colleagues handle publishing and deployment.",
       ],
     },
     {
       company: "MadTech Geek",
+      location: "Pasay City",
       position: "Frontend Web Developer",
       duration: "July 2021 - October 2021",
       responsibilities: [
-        "Built and tested responsive websites and web apps that work across browsers and devices.",
-        "Debugged and improved existing applications.",
+        "Developed client-facing web applications and enhanced existing websites through maintenance, optimization and troubleshooting.",
       ],
     },
     {
-      company: "OLE Elite Software Philippines Inc",
+      company: "OLE Elite Software Philippines Inc.",
+      location: "Rosario, Cavite",
       position: "Frontend Web Developer",
       duration: "October 2020 - June 2021",
       responsibilities: [
-        "Started my frontend career developing and maintaining responsive websites and web applications.",
-        "Worked with designers and back-end developers to integrate APIs and dynamic content.",
+        "Built and maintained client-facing web applications, implementing enhancements and resolving technical issues.",
       ],
     },
     {
-      company: "H.R.D Singapore Pte Ltd",
-      position: "CAD Operator → Full Stack Developer",
+      company: "HRD Pte Ltd.",
+      location: "General Trias, Cavite",
+      position: "Senior Staff",
       duration: "February 2013 - March 2020",
       responsibilities: [
-        "Worked as a CAD Operator for five years (2013–2018), then moved into full stack development for my last two years (2018–2020).",
-        "Built a company video portal, similar to YouTube, that brings all of the company's videos together in one place.",
-        "Added global search across the company rulebook.",
-        "Built tools that automated repetitive calculations and tasks.",
-        "Wrote a training manual for new hires.",
+        "Full-stack development (2 years): developed and maintained an internal web application.",
+        "Simplified document retrieval through PDF title and content search.",
+        "Automated calculations that previously required manual cross-referencing of multiple tables.",
+        "CAD quality checking (5 years): performed quality checks on CAD drawings.",
       ],
     },
   ] as ExperienceItem[],
@@ -358,14 +365,10 @@ export const education = {
   title: "My Education",
   items: [
     {
-      college: "International Electronics and Technical Institute",
+      college:
+        "International Electronics and Technical Institute, Imus, Cavite",
       degree: "Associate in Information and Communication Technology",
-      duration: "2006 - 2008",
-    },
-    {
-      college: "Emiliano Tria Tirona Memorial National High School",
-      degree: "High school",
-      duration: "2002 - 2006",
+      duration: "June 2006 - March 2008",
     },
   ] as EducationItem[],
 }
@@ -402,20 +405,63 @@ export const skills: { title: string; groups: SkillGroup[] } = {
   title: "My Skills",
   groups: [
     {
-      category: "Frameworks",
-      items: ["React", "Next.js", "TypeScript", "JavaScript"],
+      category: "Frontend",
+      items: [
+        "React",
+        "Next.js",
+        "TypeScript",
+        "JavaScript (ES6+)",
+        "HTML5",
+        "CSS3",
+        "Vite",
+      ],
     },
     {
-      category: "Styling",
-      items: ["Tailwind CSS", "Material UI", "HTML5", "CSS3"],
+      category: "State & API",
+      items: ["React Context API", "REST API integration"],
     },
-    { category: "Testing", items: ["Jest", "Cypress", "Vitest", "Playwright"] },
     {
-      category: "Animation",
+      category: "UI & Components",
+      items: [
+        "Tailwind CSS",
+        "Material UI",
+        "shadcn/ui",
+        "Bootstrap",
+        "SVGR",
+        "Responsive design",
+      ],
+    },
+    {
+      category: "Testing",
+      items: [
+        "Jest",
+        "Vitest",
+        "React Testing Library",
+        "Cypress",
+        "Playwright",
+      ],
+    },
+    {
+      category: "Engineering & Tools",
+      items: [
+        "Agile/Scrum",
+        "Jira",
+        "Git",
+        "GitHub",
+        "GitLab",
+        "Figma",
+        "Code reviews",
+        "Performance optimization",
+      ],
+    },
+    {
+      category: "Animation & 3D",
       items: ["Framer Motion", "Anime.js", "Three.js"],
     },
-    { category: "Tools", items: ["Vite", "Git", "Figma", "Axios", "EmailJS"] },
-    { category: "AI Tools", items: ["Claude", "Codex"] },
+    {
+      category: "AI-Assisted Development",
+      items: ["Claude", "ChatGPT", "Codex"],
+    },
   ],
 }
 

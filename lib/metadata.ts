@@ -1,9 +1,9 @@
 import type { Metadata } from "next"
 
 export const SITE_URL = "https://www.jorenbagadiong.dev"
-export const SITE_NAME = "Joren Bagadiong – Frontend Developer"
+export const SITE_NAME = "Joren Bagadiong – Frontend Software Engineer"
 
-/** "[Page] | Joren Bagadiong – Frontend Developer" */
+/** "[Page] | Joren Bagadiong – Frontend Software Engineer" */
 export const fullTitle = (page: string) => `${page} | ${SITE_NAME}`
 
 /**

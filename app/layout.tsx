@@ -28,11 +28,12 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: SITE_NAME, template: `%s | ${SITE_NAME}` },
   description:
-    "Portfolio of Joren D. Bagadiong, a frontend developer focused on creating fast and accessible websites with React, Next.js, and Tailwind CSS.",
+    "Portfolio of Joren D. Bagadiong, a frontend software engineer with React, Next.js and TypeScript, based in Cavite, Philippines.",
   openGraph: { type: "website", siteName: SITE_NAME, locale: "en_US" },
   twitter: { card: "summary_large_image" },
   keywords: [
     "Joren D. Bagadiong",
+    "Frontend Software Engineer",
     "Frontend Developer",
     "Web Developer",
     "Next.js",
