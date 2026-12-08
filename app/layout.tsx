@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { Bricolage_Grotesque, DM_Sans, JetBrains_Mono } from "next/font/google"
+import { Inter, Instrument_Serif } from "next/font/google"
 
 import IntroLoader from "@/components/IntroLoader"
 import Header from "@/components/Header"
@@ -15,16 +15,13 @@ import { SITE_NAME, SITE_URL } from "@/lib/metadata"
 
 import "./globals.css"
 
-const display = Bricolage_Grotesque({
+const display = Instrument_Serif({
   variable: "--font-display",
+  weight: "400",
+  style: ["normal", "italic"],
   subsets: ["latin"],
 })
-const body = DM_Sans({ variable: "--font-body", subsets: ["latin"] })
-const mono = JetBrains_Mono({
-  variable: "--font-mono",
-  weight: ["400", "500", "700"],
-  subsets: ["latin"],
-})
+const body = Inter({ variable: "--font-body", subsets: ["latin"] })
 
 // Adds `js`, and `intro` when the intro should play, before first paint.
 const INTRO_HEAD_SCRIPT = `(function(){var d=document.documentElement;d.classList.add('js');try{if(!sessionStorage.getItem('${INTRO_FLAG}')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('intro')}catch(e){}})()`
@@ -62,7 +59,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${display.variable} ${body.variable} ${mono.variable}`}>
+      <body className={`${display.variable} ${body.variable}`}>
         <ThemeProvider>
           <StaticBackground />
           <IntroLoader />

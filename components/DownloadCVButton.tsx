@@ -10,7 +10,7 @@ const DownloadCVButton: React.FC = () => {
       asChild
       variant="outline"
       size="lg"
-      className="uppercase flex items-center gap-2 max-sm:h-12 max-sm:px-5"
+      className="flex items-center gap-2"
     >
       <a href="/assets/files/JorenBagadiongResumeMail.pdf" download>
         <span>Download CV</span>

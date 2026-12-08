@@ -29,7 +29,7 @@ const Nav = () => {
             href={link.path}
             key={link.id}
             aria-current={active ? "location" : undefined}
-            className={`${active ? "text-accent-text" : ""} relative text-sm capitalize font-medium hover:text-accent-text transition-colors`}
+            className={`${active ? "text-text" : "text-muted"} relative text-sm capitalize hover:text-text transition-colors`}
           >
             {link.name}
             {active && (

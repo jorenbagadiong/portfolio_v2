@@ -18,43 +18,38 @@ export function Contact() {
           eyebrow="Contact"
           lead="Open to full-time roles and freelance work. Messages here go straight to my inbox."
         >
-          Let&apos;s <span className="text-accent-text">talk.</span>
+          Let&apos;s <span className="italic text-accent-text">talk.</span>
         </SectionHeading>
-        <div className="grid grid-cols-1 gap-10 xl:grid-cols-[1fr_1.2fr] xl:gap-16">
-          <Reveal>
-            <ul className="flex flex-col gap-4">
+        <div className="grid grid-cols-1 gap-14 lg:grid-cols-12">
+          <Reveal className="lg:col-span-5">
+            <dl className="border-t border-border">
               {contactInfo.map((item) => (
-                <li
+                <div
                   key={item.title}
-                  className="flex items-center gap-4 rounded-xl border border-border bg-surface p-4 backdrop-blur-md"
+                  className="flex flex-col gap-1 border-b border-border py-5"
                 >
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-border text-xl text-accent-text">
-                    <item.icon aria-hidden />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-sm text-muted">{item.title}</p>
+                  <dt className="text-sm text-muted">{item.title}</dt>
+                  <dd className="break-words text-xl text-text">
                     {item.href ? (
                       <a
                         href={item.href}
-                        className="break-words text-text underline-offset-4 transition-colors hover:text-accent-text hover:underline"
+                        className="underline decoration-border underline-offset-4 transition-colors hover:text-accent-text hover:decoration-current"
                       >
                         {item.description}
                       </a>
                     ) : (
-                      <p className="break-words text-text">
-                        {item.description}
-                      </p>
+                      item.description
                     )}
-                  </div>
-                </li>
+                  </dd>
+                </div>
               ))}
-            </ul>
+            </dl>
             <Social
-              containerStyles="mt-8 flex gap-5"
-              iconStyles="w-10 h-10 border border-accent rounded-full flex justify-center items-center text-accent-text text-base hover:bg-accent hover:text-on-accent transition-all duration-300"
+              containerStyles="mt-8 flex gap-2"
+              iconStyles="flex h-11 w-11 items-center justify-center rounded-full border border-border text-text transition-colors hover:border-text"
             />
           </Reveal>
-          <Reveal delay={0.1}>
+          <Reveal delay={0.1} className="lg:col-span-6 lg:col-start-7">
             <ContactForm />
           </Reveal>
         </div>

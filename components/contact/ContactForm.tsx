@@ -82,7 +82,7 @@ export function ContactForm() {
     <Form {...form}>
       <form
         onSubmit={form.handleSubmit(sendEmail)}
-        className="flex w-full flex-col gap-5 rounded-2xl border border-border bg-surface p-6 backdrop-blur-md md:p-8"
+        className="flex w-full flex-col gap-5"
         noValidate
       >
         <FormField

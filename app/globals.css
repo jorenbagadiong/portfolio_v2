@@ -3,33 +3,33 @@
 @tailwind utilities;
 
 @layer base {
-  /* Warm paper and ink, with tomato, cobalt and butter as playful accents. */
+  /* Neat and clean: off-white and ink, one orange accent. */
   :root {
-    --bg: 246 241 232;
-    --surface: rgba(255, 255, 255, 0.62);
-    --border: rgba(26, 22, 18, 0.12);
-    --text: 26 22 18;
-    --muted: #5e564c;
-    --accent: 255 92 57;
-    --accent-hover: 240 74 40;
-    --accent-text: 184 52 22;
+    --bg: 245 244 240;
+    --surface: rgba(255, 255, 255, 0.7);
+    --border: rgba(17, 17, 17, 0.1);
+    --text: 17 17 17;
+    --muted: #62615d;
+    --accent: 255 77 28;
+    --accent-hover: 232 61 14;
+    --accent-text: 194 57 14;
     --destructive: 190 30 45;
-    --on-accent: 26 22 18;
+    --on-accent: 255 255 255;
     --cobalt: 59 91 255;
     --butter: 255 201 71;
   }
 
   .dark {
-    --bg: 22 19 28;
-    --surface: rgba(255, 255, 255, 0.05);
-    --border: rgba(255, 255, 255, 0.12);
-    --text: 247 242 234;
-    --muted: rgba(247, 242, 234, 0.66);
-    --accent: 255 122 89;
-    --accent-hover: 255 145 115;
-    --accent-text: 255 138 108;
+    --bg: 14 14 14;
+    --surface: rgba(255, 255, 255, 0.04);
+    --border: rgba(255, 255, 255, 0.1);
+    --text: 237 236 232;
+    --muted: rgba(237, 236, 232, 0.6);
+    --accent: 255 106 61;
+    --accent-hover: 255 130 92;
+    --accent-text: 255 128 90;
     --destructive: 255 107 107;
-    --on-accent: 22 19 28;
+    --on-accent: 14 14 14;
     --cobalt: 120 144 255;
     --butter: 255 210 92;
   }
@@ -39,10 +39,8 @@
   }
 
   h1,
-  h2,
-  h3,
-  h4 {
-    @apply font-display tracking-tight;
+  h2 {
+    @apply font-display font-normal tracking-tight;
   }
 
   /* Fallback focus ring for anything without its own focus-visible style.

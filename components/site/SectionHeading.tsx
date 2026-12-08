@@ -8,23 +8,28 @@ type Props = {
   lead?: string
 }
 
-/** "01 / About" label, a large heading and an optional lead paragraph. */
+/** Hairline rule, a small "(01) About" label, then a large serif heading. */
 export function SectionHeading({ id, index, eyebrow, children, lead }: Props) {
   return (
     <Reveal>
-      <div className="mb-12 flex max-w-3xl flex-col gap-4">
-        <p className="flex items-center gap-3 text-sm uppercase tracking-[0.25em] text-accent-text">
-          <span aria-hidden="true">{index}</span>
-          <span aria-hidden="true" className="h-px w-10 bg-accent" />
-          {eyebrow}
+      <div className="mb-14 border-t border-border pt-6">
+        <p className="mb-8 flex items-center justify-between text-sm text-muted">
+          <span>{eyebrow}</span>
+          <span aria-hidden="true">({index})</span>
         </p>
-        <h2
-          id={`${id}-heading`}
-          className="text-4xl font-bold leading-[1.1] text-text sm:text-5xl xl:text-6xl"
-        >
-          {children}
-        </h2>
-        {lead && <p className="max-w-2xl text-muted leading-relaxed">{lead}</p>}
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
+          <h2
+            id={`${id}-heading`}
+            className="text-5xl leading-[0.95] text-text sm:text-6xl lg:col-span-7 xl:text-7xl"
+          >
+            {children}
+          </h2>
+          {lead && (
+            <p className="max-w-md text-muted leading-relaxed lg:col-span-5 lg:justify-self-end">
+              {lead}
+            </p>
+          )}
+        </div>
       </div>
     </Reveal>
   )

@@ -20,11 +20,9 @@ test("no console errors on any route", async ({ page }) => {
   expect(errors).toEqual([])
 })
 
-test("hero toys mount beside the portrait, hidden from a11y", async ({
-  page,
-}) => {
+test("hero 3D scene mounts, hidden from a11y", async ({ page }) => {
   await page.goto("/")
-  const toys = page.locator("#home [data-hero-toys]")
+  const toys = page.locator("#home [data-hero-scene]")
   await expect(toys.locator("canvas")).toBeAttached()
   await expect(toys).toHaveAttribute("aria-hidden", "true")
   await expect(page.locator("canvas")).toHaveCount(1)

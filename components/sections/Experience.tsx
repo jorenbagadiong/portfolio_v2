@@ -54,11 +54,13 @@ export function Experience() {
           eyebrow="Experience"
           lead={`${experienceLabel()} doing frontend. Before that, seven years at H.R.D Singapore, first as a CAD operator and then as a full stack developer.`}
         >
-          Where I&apos;ve <span className="text-accent-text">worked</span>
+          Where I&apos;ve <em className="text-accent-text">worked</em>
         </SectionHeading>
-        <div className="grid grid-cols-1 gap-14 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-          <Timeline groups={career} headingLevel={3} />
-          <Timeline groups={learning} headingLevel={3} />
+        <Timeline groups={career} headingLevel={3} />
+        <div className="mt-16 grid grid-cols-1 gap-16 lg:grid-cols-2 lg:gap-12">
+          {learning.map((group) => (
+            <Timeline key={group.title} groups={[group]} headingLevel={3} />
+          ))}
         </div>
       </div>
     </section>
