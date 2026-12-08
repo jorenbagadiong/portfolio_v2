@@ -1,14 +1,15 @@
 import Link from "next/link"
 
 const Logo = () => (
-  <Link href="/" aria-label="Home">
+  <Link href="/" aria-label="Home" className="group inline-flex items-baseline">
     <span
       aria-hidden="true"
-      className="inline-flex items-baseline text-4xl font-semibold tracking-tight"
+      className="font-display text-2xl font-bold leading-none tracking-tight"
     >
-      <span className="text-accent-text">&lt;</span>/
-      <span className="text-accent-text">&gt;</span>
-      <span className="ml-1 inline-block h-[0.8em] w-[0.45em] translate-y-[0.1em] bg-accent motion-safe:animate-blink" />
+      joren
+      <span className="text-accent transition-transform group-hover:translate-x-0.5">
+        .
+      </span>
     </span>
   </Link>
 )

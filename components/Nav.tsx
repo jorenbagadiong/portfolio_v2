@@ -3,27 +3,43 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { motion, useReducedMotion } from "framer-motion"
+
 import { navLinks } from "@/lib/site-data"
+import { useActiveSection } from "@/lib/hooks/useActiveSection"
+import { isProjectsRoute } from "@/lib/route-label"
+
+/** The section a link should show as current, given the route and scroll. */
+export function useCurrentSection(): string | null {
+  const pathname = usePathname()
+  const active = useActiveSection()
+  if (pathname === "/") return active
+  if (isProjectsRoute(pathname)) return "work"
+  return null
+}
 
 const Nav = () => {
-  const pathname = usePathname()
   const reduce = useReducedMotion()
+  const current = useCurrentSection()
   return (
-    <nav className="flex gap-8">
+    <nav aria-label="Sections" className="flex gap-7">
       {navLinks.map((link) => {
-        const active = link.path === pathname
+        const active = link.id === current
         return (
           <Link
             href={link.path}
-            key={link.path}
-            aria-current={active ? "page" : undefined}
-            className={`${active ? "text-accent-text" : ""} relative capitalize font-medium hover:text-accent-text transition-all`}
+            key={link.id}
+            aria-current={active ? "location" : undefined}
+            className={`${active ? "text-text" : "text-muted"} relative text-sm capitalize hover:text-text transition-colors`}
           >
             {link.name}
             {active && (
               <motion.span
                 layoutId="nav-underline"
-                transition={reduce ? { duration: 0 } : undefined}
+                transition={
+                  reduce
+                    ? { duration: 0 }
+                    : { type: "spring", stiffness: 400, damping: 32 }
+                }
                 className="absolute left-0 right-0 -bottom-1 h-0.5 bg-accent"
               />
             )}

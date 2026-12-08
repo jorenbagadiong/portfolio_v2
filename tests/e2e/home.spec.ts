@@ -1,5 +1,11 @@
 import { expect, test } from "./fixtures"
 
+function yearsSinceOct2020(now = new Date()) {
+  let y = now.getFullYear() - 2020
+  if (now.getMonth() < 9) y--
+  return y
+}
+
 test("CV download is above the fold", async ({ page }) => {
   await page.goto("/")
   const cv = page.getByRole("link", { name: /download cv/i })
@@ -19,11 +25,15 @@ test("heading names Joren", async ({ page }) => {
   )
 })
 
-test("featured work lists MotionLab then PokeLab", async ({ page }) => {
+test("featured work lists Pickleball Mania, SpendWise, MotionLab, PokeLab", async ({
+  page,
+}) => {
   await page.goto("/")
-  const section = page.getByRole("region", { name: "Featured work" })
+  const section = page.getByRole("region", { name: "Featured projects" })
   await section.scrollIntoViewIfNeeded()
   await expect(section.getByRole("heading", { level: 3 })).toHaveText([
+    "Pickleball Mania",
+    "SpendWise",
     "MotionLab",
     "PokeLab",
   ])
@@ -34,6 +44,21 @@ test("featured work lists MotionLab then PokeLab", async ({ page }) => {
     expect((await img.getAttribute("alt"))?.length).toBeGreaterThan(10)
 })
 
+test("earlier work is a list with no thumbnails", async ({ page }) => {
+  await page.goto("/")
+  const earlier = page.getByRole("region", { name: "Earlier work" })
+  for (const name of [
+    "CryptoWeb App",
+    "Pet Grooming",
+    "CryptoList",
+    "Portfolio v1",
+  ])
+    await expect(
+      earlier.getByRole("heading", { level: 4, name, exact: true })
+    ).toBeAttached()
+  await expect(earlier.getByRole("img")).toHaveCount(0)
+})
+
 test("portrait has alt text", async ({ page }) => {
   await page.goto("/")
   await expect(
@@ -41,11 +66,11 @@ test("portrait has alt text", async ({ page }) => {
   ).toHaveCount(1)
 })
 
-test("shows experience badge, no stats strip", async ({ page }) => {
+test("experience badge is computed from October 2020", async ({ page }) => {
   await page.goto("/")
-  await expect(page.getByText("5+ years", { exact: true })).toBeVisible()
-  await expect(page.getByText("Code commits", { exact: true })).toHaveCount(0)
+  const label = `${yearsSinceOct2020()}+ years`
   await expect(
-    page.getByText("Projects completed", { exact: true })
-  ).toHaveCount(0)
+    page.locator("#home").getByText(label, { exact: true })
+  ).toBeVisible()
+  await expect(page.getByText("5+ years", { exact: true })).toHaveCount(0)
 })

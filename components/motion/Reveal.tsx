@@ -9,6 +9,7 @@ type RevealProps = {
   as?: "div" | "li" | "section"
   delay?: number
   y?: number
+  className?: string
   children: ReactNode
 }
 
@@ -23,6 +24,7 @@ export function Reveal({
   as = "div",
   delay = 0,
   y = 24,
+  className,
   children,
 }: RevealProps) {
   const reduced = usePrefersReducedMotion()
@@ -54,7 +56,7 @@ export function Reveal({
       ref={ref as never}
       initial={false}
       animate={animate}
-      className="motion-hidden"
+      className={className ? `motion-hidden ${className}` : "motion-hidden"}
     >
       {children}
     </MotionTag>

@@ -33,10 +33,10 @@ export default async function ProjectPage({ params }: Props) {
   return (
     <section className="container mx-auto max-w-3xl py-12">
       <Link
-        href="/projects"
+        href="/#work"
         className="mb-6 inline-block text-sm text-muted transition-colors hover:text-accent-text"
       >
-        &larr; All projects
+        &larr; All work
       </Link>
       <div className="rounded-2xl border border-border bg-surface p-5 backdrop-blur-md sm:p-8">
         <ProjectDetail project={project} variant="page" />

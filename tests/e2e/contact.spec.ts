@@ -27,7 +27,7 @@ const sendBtn = (page: Page) =>
   page.getByRole("button", { name: /send message|sending/i })
 
 test("validation errors show", async ({ page }) => {
-  await page.goto("/contact")
+  await page.goto("/#contact")
   await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1)
   await sendBtn(page).click()
   await expect(page.getByText("Full Name is required")).toBeVisible()
@@ -36,7 +36,7 @@ test("validation errors show", async ({ page }) => {
 })
 
 test("fields are labelled and required", async ({ page }) => {
-  await page.goto("/contact")
+  await page.goto("/#contact")
   await expect(page.getByLabel("Full name")).toHaveAttribute("required", "")
   await expect(page.getByLabel("Email")).toHaveAttribute("type", "email")
   await expect(page.getByLabel("Message")).toHaveAttribute("required", "")
@@ -48,14 +48,12 @@ test("fields are labelled and required", async ({ page }) => {
     "href",
     /^tel:/
   )
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Let's build something together."
-  )
+  await expect(page.locator("#contact-heading")).toHaveText("Let's talk.")
 })
 
 test("successful send shows status and resets", async ({ page }) => {
   const calls = await stub(page)
-  await page.goto("/contact")
+  await page.goto("/#contact")
   await fill(page)
   await sendBtn(page).click()
   await expect(page.getByRole("status")).toContainText(
@@ -68,7 +66,7 @@ test("successful send shows status and resets", async ({ page }) => {
 
 test("double click sends once", async ({ page }) => {
   const calls = await stub(page, { delay: 800 })
-  await page.goto("/contact")
+  await page.goto("/#contact")
   await fill(page)
   await sendBtn(page).dblclick()
   await expect(sendBtn(page)).toBeDisabled()
@@ -78,7 +76,7 @@ test("double click sends once", async ({ page }) => {
 
 test("failed send keeps values", async ({ page }) => {
   await stub(page, { status: 500 })
-  await page.goto("/contact")
+  await page.goto("/#contact")
   await fill(page)
   await sendBtn(page).click()
   await expect(

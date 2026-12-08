@@ -1,14 +1,8 @@
-import { navLinks } from "@/lib/site-data"
-
-/** Destination page name for a pathname, e.g. "/projects/x" -> "Projects". */
+/** Destination name for a pathname, e.g. "/projects/x" -> "Work". */
 export function routeLabel(pathname: string): string {
-  const match = navLinks.find((l) =>
-    l.path === "/"
-      ? pathname === "/"
-      : pathname === l.path || pathname.startsWith(`${l.path}/`)
-  )
-  if (!match) return ""
-  return match.name.charAt(0).toUpperCase() + match.name.slice(1)
+  if (pathname === "/") return "Home"
+  if (isProjectsRoute(pathname)) return "Work"
+  return ""
 }
 
 export const isProjectsRoute = (p: string) =>

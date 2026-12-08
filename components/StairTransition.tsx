@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation"
 import { animate, stagger } from "animejs"
 
 import { usePrefersReducedMotion } from "@/lib/hooks/usePrefersReducedMotion"
-import { particles } from "@/lib/particle-store"
 import { routeLabel, shouldWipe } from "@/lib/route-label"
 
 const BARS = 6
@@ -34,7 +33,6 @@ export default function StairTransition() {
     prev.current = pathname
     if (!shouldWipe(from, pathname)) return
     if (reduced || document.documentElement.classList.contains("intro")) return
-    particles.pulse("ripple")
     setWipe({ key: pathname, label: routeLabel(pathname) })
   }, [pathname, reduced])
 
@@ -101,7 +99,7 @@ export default function StairTransition() {
       </div>
       <div
         ref={labelRef}
-        className="absolute inset-0 flex items-center justify-center font-primary text-4xl xl:text-6xl font-semibold tracking-wide text-text"
+        className="absolute inset-0 flex items-center justify-center font-mono text-4xl xl:text-6xl font-semibold tracking-wide text-text"
       >
         {Array.from(wipe.label).map((ch, i) => (
           <span

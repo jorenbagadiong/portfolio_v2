@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef } from "react"
+import { Fragment, useEffect, useRef } from "react"
 import { animate, stagger } from "animejs"
 import { usePrefersReducedMotion } from "@/lib/hooks/usePrefersReducedMotion"
 import { useIntroDone } from "@/lib/hooks/useIntroDone"
@@ -27,7 +27,7 @@ export function AnimatedName({
 
   useEffect(() => {
     if (reduced || !ready || !ref.current) return
-    const letters = ref.current.querySelectorAll("span")
+    const letters = ref.current.querySelectorAll("[data-letter]")
     const anim = animate(letters, {
       opacity: [0, 1],
       translateY: ["0.6em", 0],
@@ -44,10 +44,18 @@ export function AnimatedName({
     <span className={className}>
       {!decorative && <span className="sr-only">{text}</span>}
       <span ref={ref} aria-hidden="true" className="motion-hidden-letters">
-        {Array.from(text).map((ch, i) => (
-          <span key={i} className="inline-block">
-            {ch === " " ? " " : ch}
-          </span>
+        {/* Letters are grouped per word so a name never breaks mid-word. */}
+        {text.split(" ").map((word, w) => (
+          <Fragment key={w}>
+            {w > 0 && " "}
+            <span className="inline-block whitespace-nowrap">
+              {Array.from(word).map((ch, i) => (
+                <span key={i} data-letter="" className="inline-block">
+                  {ch}
+                </span>
+              ))}
+            </span>
+          </Fragment>
         ))}
       </span>
     </span>

@@ -18,7 +18,9 @@ module.exports = {
       xl: "1200px",
     },
     fontFamily: {
-      primary: "var(--font-jetsbrainMono)",
+      primary: ["var(--font-body)", "system-ui", "sans-serif"],
+      display: ["var(--font-display)", "system-ui", "sans-serif"],
+      mono: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
     },
     extend: {
       colors: {
@@ -34,7 +36,8 @@ module.exports = {
         },
         "accent-text": "rgb(var(--accent-text) / <alpha-value>)",
         "on-accent": "rgb(var(--on-accent) / <alpha-value>)",
-        particle: "rgb(var(--particle) / <alpha-value>)",
+        cobalt: "rgb(var(--cobalt) / <alpha-value>)",
+        butter: "rgb(var(--butter) / <alpha-value>)",
         destructive: "rgb(var(--destructive) / <alpha-value>)",
       },
       keyframes: {

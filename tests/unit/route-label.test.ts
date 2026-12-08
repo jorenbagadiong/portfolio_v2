@@ -3,10 +3,8 @@ import { routeLabel, shouldWipe } from "@/lib/route-label"
 
 test.each([
   ["/", "Home"],
-  ["/about", "About"],
-  ["/projects", "Projects"],
-  ["/projects/cryptolist", "Projects"],
-  ["/contact", "Contact"],
+  ["/projects", "Work"],
+  ["/projects/cryptolist", "Work"],
   ["/nope", ""],
 ])("routeLabel(%s) = %s", (path, label) => {
   expect(routeLabel(path)).toBe(label)

@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { JetBrains_Mono } from "next/font/google"
+import { Inter, Space_Grotesk } from "next/font/google"
 
 import IntroLoader from "@/components/IntroLoader"
 import Header from "@/components/Header"
@@ -7,18 +7,19 @@ import StairTransition from "@/components/StairTransition"
 import PageTransition from "@/components/PageTransition"
 import ThemeProvider from "@/components/ThemeProvider"
 import StaticBackground from "@/components/StaticBackground"
-import ParticleBackground from "@/components/three/ParticleBackgroundLazy"
+import { ScrollProgress } from "@/components/site/ScrollProgress"
+import { Footer } from "@/components/site/Footer"
 
 import { INTRO_FLAG } from "@/lib/intro"
 import { SITE_NAME, SITE_URL } from "@/lib/metadata"
 
 import "./globals.css"
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetsbrainMono",
-  weight: ["100", "200", "300", "400", "500", "600", "700", "800"],
+const display = Space_Grotesk({
+  variable: "--font-display",
   subsets: ["latin"],
 })
+const body = Inter({ variable: "--font-body", subsets: ["latin"] })
 
 // Adds `js`, and `intro` when the intro should play, before first paint.
 const INTRO_HEAD_SCRIPT = `(function(){var d=document.documentElement;d.classList.add('js');try{if(!sessionStorage.getItem('${INTRO_FLAG}')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('intro')}catch(e){}})()`
@@ -27,11 +28,12 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: SITE_NAME, template: `%s | ${SITE_NAME}` },
   description:
-    "Portfolio of Joren D. Bagadiong, a frontend developer focused on creating fast and accessible websites with React, Next.js, and Tailwind CSS.",
+    "Portfolio of Joren D. Bagadiong, a frontend web developer with React, Next.js and TypeScript, based in Cavite, Philippines.",
   openGraph: { type: "website", siteName: SITE_NAME, locale: "en_US" },
   twitter: { card: "summary_large_image" },
   keywords: [
     "Joren D. Bagadiong",
+    "Frontend Web Developer",
     "Frontend Developer",
     "Web Developer",
     "Next.js",
@@ -56,16 +58,17 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={jetbrainsMono.variable}>
+      <body className={`${display.variable} ${body.variable}`}>
         <ThemeProvider>
           <StaticBackground />
-          <ParticleBackground />
           <IntroLoader />
           <StairTransition />
+          <ScrollProgress />
           <Header />
           <main>
             <PageTransition>{children}</PageTransition>
           </main>
+          <Footer />
         </ThemeProvider>
       </body>
     </html>

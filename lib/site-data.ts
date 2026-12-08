@@ -13,20 +13,42 @@ import {
 
 // Text in [square brackets] is a placeholder still to be filled in.
 
-export type NavLink = { name: string; path: string }
+/** Sections of the one-page home, in page order. `id` is the anchor. */
+export type NavLink = { name: string; id: string; path: string }
+
+const section = (name: string, id: string): NavLink => ({
+  name,
+  id,
+  path: `/#${id}`,
+})
 
 export const navLinks: NavLink[] = [
-  { name: "home", path: "/" },
-  { name: "about", path: "/about" },
-  { name: "projects", path: "/projects" },
-  { name: "contact", path: "/contact" },
+  section("home", "home"),
+  section("about", "about"),
+  section("work", "work"),
+  section("experience", "experience"),
+  section("skills", "skills"),
+  section("contact", "contact"),
 ]
 
-export const headline = "Frontend Developer | React & Next.js"
+/** First frontend role (OLE Elite Software, October 2020). */
+export const CAREER_START = new Date(2020, 9, 1)
+
+/** Whole years since CAREER_START, so the copy never goes stale. */
+export function yearsOfExperience(now: Date = new Date()): number {
+  let years = now.getFullYear() - CAREER_START.getFullYear()
+  if (now.getMonth() < CAREER_START.getMonth()) years--
+  return Math.max(0, years)
+}
+
+export const experienceLabel = (now?: Date) =>
+  `${yearsOfExperience(now)}+ years`
+
+export const headline = "Frontend Web Developer | React, Next.js & TypeScript"
 
 export const intro = [
-  "I'm a Frontend Developer with 5+ years of experience building responsive, maintainable, and production-ready web applications using React, Next.js, and TypeScript.",
-  "I specialize in turning complex business requirements into intuitive interfaces, integrating REST APIs, and building reusable components that make applications easier to maintain and scale.",
+  `I'm a frontend web developer with ${experienceLabel()} of professional experience in React, Next.js and TypeScript. Right now I build and maintain six web applications at TDH International.`,
+  "Day to day that means REST API integration, shared component libraries, automated tests and production troubleshooting.",
 ]
 
 export type Project = {
@@ -52,8 +74,45 @@ export type Project = {
 
 const allProjects: Project[] = [
   {
-    slug: "spendwise",
+    slug: "pickleball-mania",
     num: "01",
+    title: "Pickleball Mania",
+    pitch:
+      "Real-time 3D multiplayer pickleball in the browser: 1v1 or 2v2 with friends, training with a coach, and tournaments with groups and a knockout.",
+    description:
+      "A free, open-source 3D pickleball game with real pickleball rules. Friends join from their own browser with a room code, with no accounts or installs. Play 1v1 or 2v2, practise serves and rallies with Coach Erwin, or run a tournament of up to 12 players across four courts. Serve, dink, smash and curve the ball, at a smooth 60 FPS.",
+    stack: [
+      { name: "React" },
+      { name: "TypeScript" },
+      { name: "React Three Fiber" },
+      { name: "Three.js" },
+      { name: "Colyseus" },
+      { name: "Node.js" },
+      { name: "Vite" },
+      { name: "Tailwind CSS" },
+      { name: "Vitest" },
+      { name: "Playwright" },
+    ],
+    image: "/assets/profile/projects/pickleballmania.png",
+    imageAlt:
+      "Pickleball Mania training mode: a blue indoor pickleball court seen from behind the player in an orange shirt, with Coach Erwin waiting across the net.",
+    github: "https://github.com/jorenbagadiong/pickleballmania",
+    tier: "main",
+    problem:
+      "I wanted to see how far AI-assisted building could go on something genuinely hard: a real-time multiplayer game with real pickleball rules, where every player has to see the same ball at the same moment over ordinary Wi-Fi.",
+    role: "Personal project, built on my own with AI-assisted development.",
+    outcome:
+      "A playable, open-source prototype. The host runs it on a laptop and anyone on the same Wi-Fi joins from a browser. Unit and integration tests cover the rules and a real WebSocket match, and a Playwright test plays a full game in two browsers.",
+    highlights: [
+      "Server-authoritative: a Colyseus server runs movement, ball physics, faults and scoring at a fixed 60 Hz; clients only send inputs.",
+      "Each client predicts its own movement with the same shared step function and reconciles with the server, while other players and the ball are interpolated between snapshots.",
+      "Latency-tolerant hits: the server checks each swing against where the ball was on the frame the player saw.",
+      "Training (ball machine, serves, rally) with timing and curve feedback, plus tournaments with groups, a best-of-3 knockout and up to four courts.",
+    ],
+  },
+  {
+    slug: "spendwise",
+    num: "02",
     title: "SpendWise",
     pitch:
       "Personal finance tracker for income, expenses, and multiple accounts, with monthly reports, CSV export, and data that stays in your browser.",
@@ -84,7 +143,7 @@ const allProjects: Project[] = [
   },
   {
     slug: "motionlab",
-    num: "02",
+    num: "03",
     title: "MotionLab",
     pitch:
       "Animated React component library: 24 accessible components with live playgrounds, copy-ready Motion/Anime.js code, keyboard and reduced-motion support.",
@@ -112,7 +171,7 @@ const allProjects: Project[] = [
   },
   {
     slug: "pokelab",
-    num: "03",
+    num: "04",
     title: "PokeLab",
     pitch:
       "Interactive Pokédex for all 1,025 Pokémon: search, stat comparison, evolution chains, favorites, and a 3D WebGL showcase.",
@@ -139,16 +198,13 @@ const allProjects: Project[] = [
   },
   {
     slug: "cryptoweb-app",
-    num: "04",
+    num: "05",
     title: "CryptoWeb App",
     pitch:
       "Landing page for a crypto investment platform, built to practice layout and UI animation.",
     description:
       "A personal practice project built with Next.js, Tailwind CSS, and animation libraries, showcasing my learning in modern frontend development and smooth UI interactions.",
     stack: [{ name: "Next.js" }, { name: "Tailwind CSS" }],
-    image: "/assets/profile/projects/cryptowebapp.svg",
-    imageAlt:
-      "CryptoWeb App landing page: a dark hero reading “Fastest & secure platform to invest in crypto” next to an isometric coin illustration.",
     live: "https://cryptowebapp-six.vercel.app/",
     github: "https://github.com/jorenbagadiong/cryptowebapp",
     tier: "earlier",
@@ -160,15 +216,12 @@ const allProjects: Project[] = [
   },
   {
     slug: "pet-grooming",
-    num: "05",
+    num: "06",
     title: "Pet Grooming",
     pitch: "Landing page for a pet grooming business with a hero carousel.",
     description:
       "A personal practice project — a pet grooming landing page — built with Next.js and Tailwind CSS while exploring modern frontend development techniques.",
     stack: [{ name: "Next.js" }, { name: "Tailwind CSS" }],
-    image: "/assets/profile/projects/petgrooming.svg",
-    imageAlt:
-      "Pet Grooming landing page: the headline “We take care of your pet.” beside a photo of a small long-haired dog.",
     live: "https://jorenbagadiong.github.io/petgrooming",
     github: "https://github.com/jorenbagadiong/petgrooming",
     tier: "earlier",
@@ -179,15 +232,12 @@ const allProjects: Project[] = [
   },
   {
     slug: "cryptolist",
-    num: "06",
+    num: "07",
     title: "CryptoList",
     pitch: "Live cryptocurrency price table built while learning React.",
     description:
       "A personal practice project — CryptoList, a web app displaying a list of cryptocurrency tokens — built while learning React and API data fetching.",
     stack: [{ name: "React" }, { name: "Axios" }],
-    image: "/assets/profile/projects/cryptolist.svg",
-    imageAlt:
-      "CryptoList “Coin Search” table listing coins such as BTC, ETH, and XRP with price, 24-hour change, volume, and market cap.",
     live: "https://jorenbagadiong.github.io/CryptoList/",
     github: "https://github.com/jorenbagadiong/CryptoList",
     tier: "earlier",
@@ -198,7 +248,7 @@ const allProjects: Project[] = [
   },
   {
     slug: "portfolio-v1",
-    num: "07",
+    num: "08",
     title: "Portfolio v1",
     pitch:
       "My first portfolio website, with a contact form powered by EmailJS.",
@@ -210,9 +260,6 @@ const allProjects: Project[] = [
       { name: "Axios" },
       { name: "EmailJS" },
     ],
-    image: "/assets/profile/projects/portfoliov1.svg",
-    imageAlt:
-      "Portfolio v1 home page: “Hi, I’m Joren, Frontend Developer” with Download CV and Contact Me buttons beside an illustration of a developer on a laptop.",
     live: "https://portfolio-jorenbagadiong.vercel.app/",
     github: "https://github.com/jorenbagadiong/portfolio",
     tier: "earlier",
@@ -241,6 +288,7 @@ export const getProjectBySlug = (slug: string): Project | undefined =>
 
 export type ExperienceItem = {
   company: string
+  location: string
   position: string
   duration: string
   responsibilities: string[]
@@ -256,8 +304,9 @@ export const about: {
 } = {
   title: "About Me",
   intro: [
-    "I build and maintain web applications that solve real business needs, from internal back-office systems to public-facing platforms.",
-    "I work closely with business analysts, designers, and backend developers to turn requirements into interfaces that are reliable and easy to maintain.",
+    "I work in Agile teams with business analysts and UI/UX designers, taking features from requirements and estimation through implementation and code review.",
+    "I also review junior developers' code and support releases through Git tagging.",
+    "Before frontend, I spent seven years at HRD Pte Ltd in General Trias, Cavite: five years on CAD quality checks, then two years building an internal web application.",
   ],
   strengths: {
     title: "Core Strengths",
@@ -266,19 +315,19 @@ export const about: {
         icon: FaCubes,
         title: "Reusable Components",
         description:
-          "Building maintainable and consistent frontend interfaces.",
+          "I built a library of about 200 React icons used across six apps, and contribute to our shared component and asset libraries.",
       },
       {
         icon: FaBriefcase,
         title: "Business Application Development",
         description:
-          "Translating requirements into functional web application features.",
+          "I turn Business Analyst tickets and Figma designs into responsive features, wired up to REST APIs.",
       },
       {
         icon: FaUsers,
         title: "Collaboration & Problem Solving",
         description:
-          "Working with backend developers and stakeholders to deliver reliable solutions.",
+          "Agile/Scrum ceremonies, Jira estimation and code reviews, plus chasing down UI defects and production bugs.",
       },
     ],
   },
@@ -300,44 +349,49 @@ export const experience = {
   title: "My Experience",
   items: [
     {
-      company: "TDH International Inc",
+      company: "TDH International Inc.",
+      location: "Makati City",
       position: "Frontend Web Developer",
       duration: "February 2022 - Present",
       responsibilities: [
-        "Maintain the company's web applications and back-office systems built with React, Tailwind CSS, and Material UI, troubleshooting and fixing issues to keep them reliable.",
-        "Work closely with the UI/UX team, business analysts, and backend developers to turn requirements into new features and enhancements.",
-        "Shipped enhancements such as dark mode across our applications, an icon library that converts SVG files into reusable React components, and a Next.js landing page built from Figma designs.",
-        "Test features with Jest unit tests and Cypress end-to-end tests, and keep code quality high through Git workflows and peer reviews.",
+        "Develop and maintain frontend features across six web applications using React.js, Next.js, TypeScript and JavaScript.",
+        "Translate Business Analyst enhancement tickets and Figma designs into responsive interfaces; participate in Agile/Scrum ceremonies, technical discussions and Jira ticket estimation.",
+        "Integrate REST APIs and manage shared application state using React Context API.",
+        "Resolve UI defects, production bugs and regressions; write or update automated tests for development tasks.",
+        "Standardized icon integration across six applications by building a reusable library of approximately 200 React icons from scratch and automating SVG-to-React conversion with SVGR.",
+        "Contribute to shared component and asset libraries to support consistent, reusable interfaces.",
+        "Implemented network-aware image rendering to adapt to slow internet connections.",
+        "Review junior developers' code and provide feedback to senior developers; support releases through Git tagging while colleagues handle publishing and deployment.",
       ],
     },
     {
       company: "MadTech Geek",
+      location: "Pasay City",
       position: "Frontend Web Developer",
       duration: "July 2021 - October 2021",
       responsibilities: [
-        "Built and tested responsive websites and web apps that work across browsers and devices.",
-        "Debugged and improved existing applications.",
+        "Developed client-facing web applications and enhanced existing websites through maintenance, optimization and troubleshooting.",
       ],
     },
     {
-      company: "OLE Elite Software Philippines Inc",
+      company: "OLE Elite Software Philippines Inc.",
+      location: "Rosario, Cavite",
       position: "Frontend Web Developer",
       duration: "October 2020 - June 2021",
       responsibilities: [
-        "Started my frontend career developing and maintaining responsive websites and web applications.",
-        "Worked with designers and back-end developers to integrate APIs and dynamic content.",
+        "Built and maintained client-facing web applications, implementing enhancements and resolving technical issues.",
       ],
     },
     {
-      company: "H.R.D Singapore Pte Ltd",
-      position: "CAD Operator → Full Stack Developer",
+      company: "HRD Pte Ltd.",
+      location: "General Trias, Cavite",
+      position: "Senior Staff",
       duration: "February 2013 - March 2020",
       responsibilities: [
-        "Worked as a CAD Operator for five years (2013–2018), then moved into full stack development for my last two years (2018–2020).",
-        "Built a company video portal, similar to YouTube, that brings all of the company's videos together in one place.",
-        "Added global search across the company rulebook.",
-        "Built tools that automated repetitive calculations and tasks.",
-        "Wrote a training manual for new hires.",
+        "Full-stack development (2 years): developed and maintained an internal web application.",
+        "Simplified document retrieval through PDF title and content search.",
+        "Automated calculations that previously required manual cross-referencing of multiple tables.",
+        "CAD quality checking (5 years): performed quality checks on CAD drawings.",
       ],
     },
   ] as ExperienceItem[],
@@ -347,14 +401,10 @@ export const education = {
   title: "My Education",
   items: [
     {
-      college: "International Electronics and Technical Institute",
+      college:
+        "International Electronics and Technical Institute, Imus, Cavite",
       degree: "Associate in Information and Communication Technology",
-      duration: "2006 - 2008",
-    },
-    {
-      college: "Emiliano Tria Tirona Memorial National High School",
-      degree: "High school",
-      duration: "2002 - 2006",
+      duration: "June 2006 - March 2008",
     },
   ] as EducationItem[],
 }
@@ -362,6 +412,11 @@ export const education = {
 export const certifications = {
   title: "Certifications",
   items: [
+    {
+      college: "UX+",
+      degree: "Certification of Attendance in UX+ AI Conference 2026",
+      duration: "2026",
+    },
     {
       college: "UX+",
       degree: "Certification of Attendance in UX+ Conference 2024",
@@ -386,19 +441,63 @@ export const skills: { title: string; groups: SkillGroup[] } = {
   title: "My Skills",
   groups: [
     {
-      category: "Frameworks",
-      items: ["React", "Next.js", "TypeScript", "JavaScript"],
+      category: "Frontend",
+      items: [
+        "React",
+        "Next.js",
+        "TypeScript",
+        "JavaScript (ES6+)",
+        "HTML5",
+        "CSS3",
+        "Vite",
+      ],
     },
     {
-      category: "Styling",
-      items: ["Tailwind CSS", "Material UI", "HTML5", "CSS3"],
+      category: "State & API",
+      items: ["React Context API", "REST API integration"],
     },
-    { category: "Testing", items: ["Jest", "Cypress", "Vitest", "Playwright"] },
     {
-      category: "Animation",
+      category: "UI & Components",
+      items: [
+        "Tailwind CSS",
+        "Material UI",
+        "shadcn/ui",
+        "Bootstrap",
+        "SVGR",
+        "Responsive design",
+      ],
+    },
+    {
+      category: "Testing",
+      items: [
+        "Jest",
+        "Vitest",
+        "React Testing Library",
+        "Cypress",
+        "Playwright",
+      ],
+    },
+    {
+      category: "Engineering & Tools",
+      items: [
+        "Agile/Scrum",
+        "Jira",
+        "Git",
+        "GitHub",
+        "GitLab",
+        "Figma",
+        "Code reviews",
+        "Performance optimization",
+      ],
+    },
+    {
+      category: "Animation & 3D",
       items: ["Framer Motion", "Anime.js", "Three.js"],
     },
-    { category: "Tools", items: ["Vite", "Git", "Figma", "Axios", "EmailJS"] },
+    {
+      category: "AI-Assisted Development",
+      items: ["Claude", "ChatGPT", "Codex"],
+    },
   ],
 }
 

@@ -17,17 +17,9 @@ test.describe("toggle", () => {
   })
 })
 
-test.describe("system light", () => {
+test.describe("default theme", () => {
   test.use({ colorScheme: "light" })
-  test("follows system when unset (light)", async ({ page }) => {
-    await page.goto("/")
-    await expect(page.locator("html")).not.toHaveClass(/dark/)
-  })
-})
-
-test.describe("system dark", () => {
-  test.use({ colorScheme: "dark" })
-  test("follows system when unset (dark)", async ({ page }) => {
+  test("starts dark even when the system is light", async ({ page }) => {
     await page.goto("/")
     await expect(page.locator("html")).toHaveClass(/dark/)
   })
@@ -36,28 +28,26 @@ test.describe("system dark", () => {
 const readColors = (page: import("@playwright/test").Page) =>
   page.evaluate(() => ({
     bg: getComputedStyle(document.body).backgroundColor,
-    accent: getComputedStyle(
-      document.querySelector("header span.text-accent-text") as Element
-    ).color,
-    particle: getComputedStyle(document.documentElement)
-      .getPropertyValue("--particle")
+    accent: getComputedStyle(document.documentElement)
+      .getPropertyValue("--accent-text")
       .trim(),
   }))
 
 test.describe("computed colors", () => {
-  test.use({ colorScheme: "dark" })
-  test("tokens resolve to real colors in each theme", async ({ page }) => {
+  test("tokens resolve to real colors in each theme", async ({
+    page,
+    isMobile,
+  }) => {
     await page.goto("/")
     const dark = await readColors(page)
-    expect(dark.bg).toBe("rgb(28, 28, 34)")
-    expect(dark.accent).toBe("rgb(0, 255, 153)")
-    expect(dark.particle).toBe("0 255 153")
+    expect(dark.bg).toBe("rgb(8, 17, 22)")
+    expect(dark.accent).toBe("94 234 212")
 
-    await page.emulateMedia({ colorScheme: "light" })
-    await page.reload()
+    if (isMobile) await page.getByRole("button", { name: /open menu/i }).click()
+    await page.getByRole("button", { name: /switch to light theme/i }).click()
+    await expect(page.locator("html")).not.toHaveClass(/dark/)
     const light = await readColors(page)
-    expect(light.bg).toBe("rgb(245, 247, 246)")
-    expect(light.accent).toBe("rgb(0, 122, 77)")
-    expect(light.accent).not.toBe(dark.accent)
+    expect(light.bg).toBe("rgb(244, 248, 248)")
+    expect(light.accent).toBe("15 118 110")
   })
 })

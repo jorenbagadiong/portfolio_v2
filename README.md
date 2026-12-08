@@ -1,31 +1,36 @@
 # Joren Bagadiong — Portfolio v2
 
-Personal portfolio site for Joren Bagadiong, frontend web developer. Built with Next.js (App Router), React 19, TypeScript, and Tailwind CSS, with a persistent 3D particle background, light and dark themes, and stair-wipe page transitions.
+Personal portfolio site for Joren Bagadiong, frontend web developer. Built with Next.js (App Router), React 19, TypeScript, and Tailwind CSS, scroll-linked Framer Motion animation, light and dark themes, and stair-wipe page transitions.
 
 ## Tech stack
 
 - **Framework:** [Next.js 15](https://nextjs.org) (App Router, Turbopack in dev)
 - **UI:** React 19, TypeScript, Tailwind CSS 3, [shadcn/ui](https://ui.shadcn.com) components on Radix UI primitives
 - **Animation:** Framer Motion (transitions, reveals, tilt), [Anime.js](https://animejs.com) v4 (name, ring, stair-wipe label). The profile timeline line uses Framer Motion `useScroll`
-- **3D:** three and React Three Fiber (particle background)
 - **Theming:** next-themes (light, dark, system)
 - **Forms:** react-hook-form + Zod validation, sent through [EmailJS](https://www.emailjs.com)
 - **Notifications:** sonner
 - **Icons:** react-icons
 
-## Pages
+## Layout
 
-| Route              | File                                                         | Content                                                                                   |
-| ------------------ | ------------------------------------------------------------ | ----------------------------------------------------------------------------------------- |
-| `/`                | [app/page.tsx](app/page.tsx)                                 | Intro, photo, CV download, social links, experience badge                                 |
-| `/about`           | [app/about/page.tsx](app/about/page.tsx)                     | About Me intro, experience, education and certification timelines, core strengths, skills |
-| `/projects`        | [app/projects/page.tsx](app/projects/page.tsx)               | Project grid with tilt cards and a detail overlay                                         |
-| `/projects/[slug]` | [app/projects/[slug]/page.tsx](app/projects/[slug]/page.tsx) | Shareable project detail page                                                             |
-| `/contact`         | [app/contact/page.tsx](app/contact/page.tsx)                 | Contact form (EmailJS)                                                                    |
+The site is one scrolling page ([app/page.tsx](app/page.tsx)) with these sections, each in [components/sections/](components/sections/):
 
-`/work` permanently redirects to `/projects`, and `/profile` to `/about`.
+| Anchor        | Content                                                             |
+| ------------- | ------------------------------------------------------------------- |
+| `#home`       | Intro, photo, Hire me, CV download, social links, experience badge  |
+| `#about`      | About intro, stat counters, core strengths                          |
+| `#work`       | Featured projects with parallax previews, then an Earlier work list |
+| `#experience` | Experience, education and certification timelines                   |
+| `#skills`     | Grouped skills and a scrolling ticker                               |
+| `#contact`    | Contact details and form (EmailJS)                                  |
 
-`/motionlab` and `/pokelab` are not part of this codebase. [next.config.ts](next.config.ts) rewrites them to separate Vercel deployments, so they're served under this domain.
+
+Case studies stay as their own pages at `/projects/[slug]` ([app/projects/[slug]/page.tsx](app/projects/[slug]/page.tsx)). The old `/about`, `/profile`, `/projects`, `/work` and `/contact` URLs permanently redirect to their section. `app/sitemap.ts` and `app/robots.ts` serve `/sitemap.xml` and `/robots.txt`.
+
+Years of experience are computed from the October 2020 start (`yearsOfExperience()` in `lib/site-data.ts`), so the copy updates on each build.
+
+`/spendwise`, `/motionlab` and `/pokelab` are not part of this codebase. [next.config.ts](next.config.ts) rewrites them to separate Vercel deployments, so they're served under this domain.
 
 ## Getting started
 

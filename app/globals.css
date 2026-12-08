@@ -3,36 +3,46 @@
 @tailwind utilities;
 
 @layer base {
+  /* Light: cool off-white, #3d3d3d text, deep teal accent. */
   :root {
-    --bg: 245 247 246;
+    --bg: 244 248 248;
     --surface: rgba(255, 255, 255, 0.7);
-    --border: rgba(0, 0, 0, 0.08);
-    --text: 17 19 23;
-    --muted: #5b6370;
-    --accent: 0 168 107;
-    --accent-hover: 0 143 91;
-    --accent-text: 0 122 77;
-    --destructive: 198 40 40;
-    --particle: 0 168 107;
-    --on-accent: 17 19 23;
+    --border: rgba(61, 61, 61, 0.14);
+    --text: 61 61 61;
+    --muted: #6b6b6b;
+    --accent: 13 148 136;
+    --accent-hover: 15 118 110;
+    --accent-text: 15 118 110;
+    --destructive: 190 30 45;
+    --on-accent: 255 255 255;
+    --cobalt: 59 91 255;
+    --butter: 255 201 71;
   }
 
+  /* Dark (the default): deep navy with teal. */
   .dark {
-    --bg: 28 28 34;
-    --surface: rgba(255, 255, 255, 0.05);
-    --border: rgba(255, 255, 255, 0.12);
-    --text: 255 255 255;
-    --muted: rgba(255, 255, 255, 0.6);
-    --accent: 0 255 153;
-    --accent-hover: 0 225 135;
-    --accent-text: 0 255 153;
+    --bg: 8 17 22;
+    --surface: rgba(255, 255, 255, 0.04);
+    --border: rgba(255, 255, 255, 0.09);
+    --text: 228 230 231;
+    --muted: rgba(228, 230, 231, 0.62);
+    --accent: 45 212 191;
+    --accent-hover: 94 234 212;
+    --accent-text: 94 234 212;
     --destructive: 255 107 107;
-    --particle: 0 255 153;
-    --on-accent: 28 28 34;
+    --on-accent: 8 17 22;
+    --cobalt: 120 144 255;
+    --butter: 255 210 92;
   }
 
   body {
-    @apply font-primary bg-bg text-text leading-loose;
+    @apply font-primary bg-bg text-text leading-relaxed antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display tracking-tight;
   }
 
   /* Fallback focus ring for anything without its own focus-visible style.
@@ -70,7 +80,7 @@
   .js .motion-hidden {
     opacity: 0;
   }
-  .js .motion-hidden-letters > span {
+  .js .motion-hidden-letters [data-letter] {
     opacity: 0;
   }
   .js .motion-hidden-ring circle {
@@ -128,5 +138,27 @@ html.intro-lock main {
 @media (prefers-reduced-motion: no-preference) {
   html.intro .intro-overlay {
     animation: intro-overlay-failsafe 0.3s ease 3s forwards;
+  }
+}
+
+/* One-page home: anchor links glide, except for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes scroll-cue {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(200%);
   }
 }
