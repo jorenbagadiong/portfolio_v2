@@ -47,8 +47,8 @@ export const experienceLabel = (now?: Date) =>
 export const headline = "Frontend Web Developer | React, Next.js & TypeScript"
 
 export const intro = [
-  `I'm a frontend web developer with ${experienceLabel()} of professional experience in React, Next.js and TypeScript. Right now I build and maintain six web applications at TDH International.`,
-  "Day to day that means REST API integration, shared component libraries, automated tests and production troubleshooting.",
+  `I'm a frontend web developer with ${experienceLabel()} of professional experience in React, Next.js and TypeScript. Most of that time has gone into building and maintaining production web applications.`,
+  "My work covers REST API integration, shared component libraries, automated tests and production troubleshooting.",
 ]
 
 export type Project = {

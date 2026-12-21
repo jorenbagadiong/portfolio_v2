@@ -12,7 +12,7 @@ export function About() {
       suffix: "+",
       label: "years writing frontend",
     },
-    { value: 6, label: "web apps I maintain at TDH" },
+    { value: 6, label: "production web apps maintained" },
     { value: 200, label: "React icons in the library I built (approx.)" },
     { value: mainProjects.length, label: "side projects shipped" },
   ]
